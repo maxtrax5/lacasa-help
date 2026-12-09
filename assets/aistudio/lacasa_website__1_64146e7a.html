@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="root-html" class="dark-mode">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة تحليل ومقارنة براندات مجموعة لاكاسا | الإمارات وليبيا</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    /* Theme Palettes: Night Mode (Default) & Day Mode */
+    html.dark-mode {
+      --bg-page: #0b1120;
+      --bg-surface: #151f32;
+      --bg-elevated: #1e293b;
+      --bg-soft: rgba(255, 255, 255, 0.04);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #26354d;
+      --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+    }
+
+    html.light-mode {
+      --bg-page: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f8fafc;
+      --bg-soft: rgba(15, 23, 42, 0.04);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.07);
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: "Segoe UI", Tahoma, system-ui, -apple-system, Arial, sans-serif;
+      line-height: 1.7;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-card);
+    }
+
+    .elevated-box {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+    }
+
+    .soft-box {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border-color);
+    }
+
+    /* Strict BiDi Isolation for Numbers, Weights, Handles & URLs */
+    .ltr-num {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #475569;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased pb-12">
+
+  <!-- TOP HEADER & CONTROLS -->
+  <header class="sticky top-0 z-50 surface-card border-b border-[var(--border-color)] backdrop-blur-md bg-opacity-95">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Group Identity -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl flex items-center justify-center shadow-md shrink-0" style="background: linear-gradient(135deg, #d97706, #b45309);">
+          <svg viewBox="0 0 40 40" class="w-7 h-7 text-white" fill="none">
+            <path d="M8 30V12L20 6L32 12V30H25V21H15V30H8Z" fill="currentColor" fill-opacity="0.9"/>
+            <circle cx="20" cy="14" r="2.5" fill="#fef08a"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight">مجموعة لاكاسا للأعمال (Lacasa Business Group)</h1>
+            <span class="px-2.5 py-0.5 text-xs rounded-full font-bold bg-amber-500/20 text-amber-500 border border-amber-500/30">لوحة برانداتي</span>
+          </div>
+          <p class="text-xs text-[var(--text-muted)]">التحليل التنافسي الشامل ومقارنة البراندات السبع — الإمارات 🇦🇪 وليبيا 🇱🇾</p>
+        </div>
+      </div>
+
+      <!-- Main Navigation Views & Night Mode Button -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center rounded-xl p-1 elevated-box text-xs font-bold">
+          <button onclick="switchMainView('brands')" id="nav-brands" class="px-3 py-1.5 rounded-lg transition cursor-pointer">
+            🎯 مقارنة وتحليل برانداتي (7)
+          </button>
+          <button onclick="switchMainView('instagram')" id="nav-instagram" class="px-3 py-1.5 rounded-lg transition cursor-pointer">
+            📸 مؤشر متابعي إنستغرام
+          </button>
+          <button onclick="switchMainView('directory')" id="nav-directory" class="px-3 py-1.5 rounded-lg transition cursor-pointer">
+            🏢 دليل شركات الإمارات وليبيا (<span class="ltr-num">33</span>)
+          </button>
+        </div>
+
+        <button onclick="exportCSV()" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer flex items-center gap-1.5 shadow-sm">
+          <span>📥</span>
+          <span>تحميل Excel</span>
+        </button>
+
+        <button onclick="toggleNightMode()" id="theme-toggle-btn" class="px-3 py-2 rounded-xl text-xs font-bold elevated-box hover:border-amber-500 transition cursor-pointer flex items-center gap-1.5">
+          <span id="theme-icon">☀️</span>
+          <span id="theme-label">الوضع النهاري</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CORPORATE QUICK LINKS & SUMMARY BAR -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-5">
+    <div class="surface-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-3 text-xs">
+        <span class="font-bold text-[var(--text-muted)]">الروابط الرسمية لمجموعتك:</span>
+        <a href="https://lacasabusinessgroup.com/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl font-bold bg-amber-500 text-slate-950 hover:bg-amber-400 transition flex items-center gap-1.5">
+          <span>🌐 Lacasa Business Group (دبي)</span>
+          <span class="ltr-num">↗</span>
+        </a>
+        <a href="https://darkhairllc.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl font-semibold elevated-box hover:border-amber-500 transition flex items-center gap-1.5">
+          <span>🏢 Dar Khair Trading (الشارقة)</span>
+          <span class="ltr-num">↗</span>
+        </a>
+        <a href="https://transeastco.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl font-semibold elevated-box hover:border-amber-500 transition flex items-center gap-1.5">
+          <span>🏢 TransEast Trading (الشارقة)</span>
+          <span class="ltr-num">↗</span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-4 text-xs">
+        <div><span class="text-[var(--text-muted)]">برانداتك:</span> <strong class="ltr-num text-amber-500">7</strong></div>
+        <div><span class="text-[var(--text-muted)]">المنتجات:</span> <strong class="ltr-num text-emerald-500">+28</strong></div>
+        <div><span class="text-[var(--text-muted)]">منافسو ليبيا:</span> <strong class="ltr-num text-sky-500">17</strong></div>
+        <div><span class="text-[var(--text-muted)]">منافسو الإمارات:</span> <strong class="ltr-num text-purple-500">16</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 space-y-6">
+
+    <!-- ================================================================= -->
+    <!-- VIEW 1: MY 7 BRANDS DEEP-DIVE & HEAD-TO-HEAD COMPARISON (DEFAULT) -->
+    <!-- ================================================================= -->
+    <div id="view-brands" class="space-y-6">
+
+      <!-- Step 1: Select One of Your 7 Brands -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm sm:text-base font-extrabold flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center text-xs font-black ltr-num">1</span>
+            <span>اختر البراند من برانداتك السبعة لعرض منتجاته وتحليله ومقارنته بالمنافسين:</span>
+          </h2>
+          <span class="text-xs text-[var(--text-muted)] hidden sm:inline">اضغط على أي بطاقة براند للتبديل الفوري</span>
+        </div>
+
+        <!-- 7 Colorful Brand Selector Cards with Custom SVG Logos -->
+        <div id="brand-selector-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5"></div>
+      </div>
+
+      <!-- Step 2: Active Brand Dashboard Stage -->
+      <div id="active-brand-stage" class="space-y-6"></div>
+
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- VIEW 2: INSTAGRAM FOLLOWERS BENCHMARK ACROSS ALL COMPETITORS       -->
+    <!-- ================================================================= -->
+    <div id="view-instagram" class="hidden space-y-5">
+      <div class="surface-card rounded-2xl p-5 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--border-color)] pb-4">
+          <div>
+            <span class="text-xs font-bold text-pink-500">التحليل الرقمي الشامل</span>
+            <h2 class="text-lg sm:text-xl font-extrabold mt-0.5">مقارنة أعداد متابعي إنستغرام للشركات والبراندات المنافسة</h2>
+            <p class="text-xs text-[var(--text-muted)] mt-1">
+              يوضح هذا المؤشر حجم المتابعين الفعلي للمنافسين المباشرين لكل براند من برانداتك السبعة على منصة إنستغرام مع روابط حساباتهم الرسمية:
+            </p>
+          </div>
+          <div id="ig-filter-bar" class="flex flex-wrap gap-1.5 text-xs"></div>
+        </div>
+
+        <div id="ig-chart-list" class="space-y-3"></div>
+      </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- VIEW 3: FULL 33 COMPANIES DIRECTORY (UAE & LIBYA) WITH LOGOS       -->
+    <!-- ================================================================= -->
+    <div id="view-directory" class="hidden space-y-5">
+      <div class="surface-card rounded-2xl p-5 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--border-color)] pb-4">
+          <div>
+            <span class="text-xs font-bold text-sky-500">دليل الشركات والموزعين (B2B & FMCG)</span>
+            <h2 class="text-lg sm:text-xl font-extrabold mt-0.5">دليل الشركات والمجموعات المنافسة في الإمارات 🇦🇪 وليبيا 🇱🇾 (<span class="ltr-num">33</span> شركة)</h2>
+            <p class="text-xs text-[var(--text-muted)] mt-1">
+              ابحث أو فلتر حسب الدولة أو حسب البراند الخاص بك لمعرفة الشركات التي تعمل في نفس القطاع مع روابط مواقعها الرسمية.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <input
+              type="text"
+              id="dir-search-input"
+              oninput="renderFullDirectory()"
+              placeholder="🔍 ابحث باسم الشركة أو المنتج..."
+              class="px-3.5 py-2 rounded-xl text-xs elevated-box min-w-[220px] focus:outline-none focus:border-amber-500"
+            />
+            <div class="flex items-center gap-1 text-xs">
+              <button onclick="setDirectoryCountry('ALL')" id="dir-c-ALL" class="px-3 py-2 rounded-xl font-bold cursor-pointer">الكل (<span class="ltr-num">33</span>)</button>
+              <button onclick="setDirectoryCountry('LY')" id="dir-c-LY" class="px-3 py-2 rounded-xl font-bold cursor-pointer">ليبيا 🇱🇾 (<span class="ltr-num">17</span>)</button>
+              <button onclick="setDirectoryCountry('UAE')" id="dir-c-UAE" class="px-3 py-2 rounded-xl font-bold cursor-pointer">الإمارات 🇦🇪 (<span class="ltr-num">16</span>)</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="full-directory-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // CUSTOM VECTOR LOGO GENERATOR FOR YOUR 7 BRANDS & ALL COMPETITOR COMPANIES
+    // =========================================================================
+    function getMyBrandLogoSVG(brandId, sizeClass = "w-12 h-12") {
+      const logos = {
+        "Lacasa": `
+          <div class="${sizeClass} rounded-2xl flex flex-col items-center justify-center shadow-md shrink-0 border border-amber-300/40" style="background: linear-gradient(135deg, #b91c1c, #dc2626);">
+            <span class="text-[11px] font-black tracking-wider text-amber-300 leading-none" dir="ltr">LACASA</span>
+            <span class="text-[9px] font-bold text-white mt-0.5">لاكاسا</span>
+          </div>`,
+        "El Dar": `
+          <div class="${sizeClass} rounded-2xl flex flex-col items-center justify-center shadow-md shrink-0 border border-emerald-300/40" style="background: linear-gradient(135deg, #047857, #10b981);">
+            <span class="text-[11px] font-black tracking-wider text-white leading-none" dir="ltr">EL DAR</span>
+            <span class="text-[10px] font-bold text-amber-200 mt-0.5">الـدار</span>
+          </div>`,
+        "Halibi Dairy": `
+          <div class="${sizeClass} rounded-2xl flex flex-col items-center justify-center shadow-md shrink-0 border border-sky-300/40" style="background: linear-gradient(135deg, #0369a1, #0ea5e9);">
+            <span class="text-[11px] font-black tracking-wider text-white leading-none" dir="ltr">HALIBI</span>
+            <span class="text-[9px] font-bold text-sky-100 mt-0.5">حليبي ألبان</span>
+          </div>`,
+        "Halibi Nutrition": `
+          <div class="${sizeClass} rounded-2xl flex flex-col items-center justify-center shadow-md shrink-0 border border-purple-300/40" style="background: linear-gradient(135deg, #6d28d9, #ec4899);">
+            <span class="text-[10px] font-black tracking-wider text-white leading-none" dir="ltr">JOURLAC</span>
+            <span class="text-[9px] font-bold text-purple-100 mt-0.5">حليبي أطفال</span>
+          </div>`,
+        "Medflo": `
+          <div class="${sizeClass} rounded-2xl flex flex-col items-center justify-center shadow-md shrink-0 border border-teal-300/40" style="background: linear-gradient(135deg, #0f766e, #14b8a6);">
+            <span class="text-[11px] font-black tracking-wider text-white leading-none" dir="ltr">MEDFLO</span>
+            <span class="text-[9px] font-bold text-teal-100 mt-0.5">ميدفلو</span>
+          </div>`,
+        "Pisttella": `
+          <div class="${sizeClass} rounded-2xl flex flex-col items-center justify-center shadow-md shrink-0 border border-lime-300/40" style="background: linear-gradient(135deg, #3f6212, #65a30d);">
+            <span class="text-[10px] font-black tracking-wider text-lime-100 leading-none" dir="ltr">PISTTELLA</span>
+            <span class="text-[9px] font-bold text-white mt-0.5">بيستيلا</span>
+          </div>`,
+        "Riva": `
+          <div class="${sizeClass} rounded-2xl flex flex-col items-center justify-center shadow-md shrink-0 border border-blue-300/40" style="background: linear-gradient(135deg, #1e3a8a, #2563eb);">
+            <span class="text-[12px] font-black tracking-widest text-amber-300 leading-none" dir="ltr">RIVA</span>
+            <span class="text-[9px] font-bold text-blue-100 mt-0.5">ريـفـا</span>
+          </div>`
+      };
+      return logos[brandId] || logos["Lacasa"];
+    }
+
+    function getCompetitorLogoSVG(code, bgHex, textHex = "#ffffff") {
+      return `
+        <div class="w-11 h-11 rounded-xl flex items-center justify-center font-black text-xs shadow-sm shrink-0 border border-white/15" style="background: ${bgHex}; color: ${textHex};" dir="ltr">
+          ${code}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // DATA FOR YOUR 7 BRANDS (PRODUCTS, SWOT ANALYSIS, AND DIRECT COMPETITORS)
+    // =========================================================================
+    const myBrands = [
+      {
+        id: "Lacasa",
+        nameAr: "لاكاسا (Lacasa)",
+        shortTitle: "Lacasa",
+        subtitle: "التونة، الأرز، والعسل",
+        url: "https://lacasabusinessgroup.com/lacasa/",
+        accentHex: "#ef4444",
+        accentBg: "rgba(239, 68, 68, 0.12)",
+        accentBorder: "rgba(239, 68, 68, 0.35)",
+        origin: "البرتغال، المحيط الأطلسي، والإمارات",
+        category: "التونة المعلبة والسلع الغذائية الأساسية",
+        summary: "العلامة الرئيسية للمجموعة؛ تجمع بين تونة المحيط الأطلسي المحضّرة يدوياً (سكيبجاك ويلوفين)، والأرز البرتغالي الفاخر، والعسل الطبيعي المعبأ في الإمارات.",
+        analysis: {
+          strengths: [
+            "تنوع فصائل التونة (Yellowfin & Skipjack) بقطع متماسكة (Solid Cuts) في زيت الزيتون البكر أو زيت دوار الشمس أو الماء.",
+            "أرز برتغالي متوسط الحبة (1 كجم) وأرز مغلي جزئياً (Parboiled) بجودة أوروبية عالية.",
+            "عبوات عسل عملية وعصرية (عبوة الدب 340 جم وعبوة ضاغطة مقلوبة 250 جم) تناسب الاستهلاك العائلي."
+          ],
+          comparisonInsight: "تتفوق علامة Lacasa على المنافسين التجاريين (مثل حدائق كاليفورنيا والعلالي) بتوفير تونة محضرة يدوياً في زيت زيتون بكر ممتاز، بينما تنافس ريو ماري (Rio Mare) وتونة المنار (El Manar) بسعر أكثر تنافسية مع الحفاظ على الجودة الأوروبية.",
+          recommendation: "إطلاق محتوى وصفات سريعة (Reels) على إنستغرام وتيك توك في ليبيا والإمارات يبرز الفرق البصري لقطع تونة لاكاسا المتماسكة مقارنة بالتونة المفتتة، مع عروض عبوات التوفير (3 × 1)."
+        },
+        products: [
+          {
+            name: "تونة لاكاسا يلوفين وسكيبجاك (Lacasa Tuna)",
+            sizes: ["160 g", "3 × 1 Pack"],
+            desc: "قطع تونة متماسكة (Solid Cuts) غنية بـ Omega-3، متوفرة في زيت الزيتون، زيت الزيتون البكر الممتاز، زيت دوار الشمس، أو الماء والملح."
+          },
+          {
+            name: "أرز لاكاسا البرتغالي (Lacasa Rice)",
+            sizes: ["1 kg", "Parboiled"],
+            desc: "أرز متوسط الحبة مستورد من البرتغال (Medium Grain Rice)، بالإضافة إلى أرز طويل الحبة مغلي جزئياً (Long Grain Parboiled)."
+          },
+          {
+            name: "عسل لاكاسا الطبيعي (Lacasa Honey)",
+            sizes: ["340 g", "250 g"],
+            desc: "عسل زهور طبيعي نقي متوفر في عبوة الدب (Honey Bear 340g) وعبوة ضاغطة مقلوبة (Upside Down Squeeze 250g)."
+          }
+        ],
+        competitors: [
+          {
+            code: "RIO",
+            bg: "linear-gradient(135deg, #1e3a8a, #f43f5e)",
+            name: "ريو ماري (Rio Mare)",
+            market: "الإمارات وليبيا 🇦🇪🇱🇾",
+            marketCode: "BOTH",
+            theirProduct: "تونة في زيت الزيتون (عبوات فردية وعروض 3×1)",
+            vsComparison: "ريو ماري تتصدر الفئة السعرية المرتفعة؛ لاكاسا تنافسها مباشرة بنفس الجودة (قطع متماسكة بزيت الزيتون) وبقيمة سعرية أفضل للمستهلك.",
+            followers: "15,000+",
+            followersNum: 15000,
+            igHandle: "@riomareme",
+            igUrl: "https://www.instagram.com/riomareme/",
+            webUrl: "https://www.riomareme.com"
+          },
+          {
+            code: "ALALI",
+            bg: "linear-gradient(135deg, #15803d, #dc2626)",
+            name: "العلالي (Al Alali)",
+            market: "الإمارات والخليج 🇦🇪",
+            marketCode: "UAE",
+            theirProduct: "تونة لحم أبيض وخفيف، وعسل الغابة السوداء والمراعي",
+            vsComparison: "العلالي يتقاطع مع لاكاسا في منتجَين رئيسيين (التونة + العسل). تتميز لاكاسا بالتونة المحضرة يدوياً والأرز البرتغالي الأوروبي.",
+            followers: "134,500",
+            followersNum: 134500,
+            igHandle: "@alalali_me",
+            igUrl: "https://www.instagram.com/alalali_me/",
+            webUrl: "https://alalali.com"
+          },
+          {
+            code: "GOODY",
+            bg: "linear-gradient(135deg, #b91c1c, #f59e0b)",
+            name: "قودي (Goody)",
+            market: "الإمارات والخليج 🇦🇪",
+            marketCode: "UAE",
+            theirProduct: "تونة تندرينا، أرز قودي، ومعلبات غذائية",
+            vsComparison: "قودي تركز على التسويق عبر وصفات المطبخ (@goodykitchen)؛ بينما تتفوق لاكاسا في تخصصها بتونة زيت الزيتون والأرز البرتغالي.",
+            followers: "270,700",
+            followersNum: 270700,
+            igHandle: "@goodykitchen",
+            igUrl: "https://www.instagram.com/goodykitchen/",
+            webUrl: "https://goodyco.com"
+          },
+          {
+            code: "MANAR",
+            bg: "linear-gradient(135deg, #0369a1, #eab308)",
+            name: "تونة المنار (El Manar Tuna)",
+            market: "ليبيا وشمال أفريقيا 🇱🇾",
+            marketCode: "LY",
+            theirProduct: "تونة كاملة وفيليه في زيت الزيتون وزيت نباتي",
+            vsComparison: "المنافس التقليدي الأوسع انتشاراً في ليبيا؛ تتفوق لاكاسا بتنوع أحجامها وتقديمها ضمن سلة غذائية متكاملة (تونة، أرز، عسل).",
+            followers: "10,000+",
+            followersNum: 10000,
+            igHandle: "@manarthon",
+            igUrl: "https://www.instagram.com/manarthon/",
+            webUrl: "https://manarthon.com"
+          },
+          {
+            code: "CG",
+            bg: "linear-gradient(135deg, #047857, #22c55e)",
+            name: "حدائق كاليفورنيا (California Garden)",
+            market: "الإمارات وليبيا 🇦🇪🇱🇾",
+            marketCode: "BOTH",
+            theirProduct: "تونة مقطعة وقطع متماسكة في الزيت والماء",
+            vsComparison: "تركز حدائق كاليفورنيا على الفئة الاقتصادية، بينما تمنح لاكاسا المستهلك فئة أعلى جودة (Skipjack & Yellowfin Solid Cuts).",
+            followers: "15,000+",
+            followersNum: 15000,
+            igHandle: "@californiagarden",
+            igUrl: "https://www.instagram.com/californiagarden/",
+            webUrl: "https://californiagarden.com"
+          },
+          {
+            code: "SAHL",
+            bg: "linear-gradient(135deg, #1e40af, #3b82f6)",
+            name: "مجموعة السهل (علامتا بريما وغالية)",
+            market: "ليبيا 🇱🇾",
+            marketCode: "LY",
+            theirProduct: "تونة بريما وتونة غالية، الأرز، والسلع التموينية",
+            vsComparison: "منافس محلي قوي في ليبيا في التونة والأرز؛ تتميز لاكاسا بالمنشأ الأوروبي للأرز وجودة التونة الفاخرة.",
+            followers: "8,000+",
+            followersNum: 8000,
+            igHandle: "@alsahlgroup",
+            igUrl: "https://www.instagram.com/alsahlgroup/",
+            webUrl: "https://alsahlgroup.com"
+          }
+        ]
+      },
+      {
+        id: "El Dar",
+        nameAr: "الدار (El Dar)",
+        shortTitle: "El Dar",
+        subtitle: "الحليب، الأجبان، العسل، والتونة",
+        url: "https://lacasabusinessgroup.com/el-dar",
+        accentHex: "#10b981",
+        accentBg: "rgba(16, 185, 129, 0.12)",
+        accentBorder: "rgba(16, 185, 129, 0.35)",
+        origin: "أوروبا والإمارات",
+        category: "الألبان، الأجبان، العسل، والمعلبات العائلية",
+        summary: "علامة الأسرة العربية والمطابخ التجارية؛ توفر حليباً مجففاً بأحجام تبدأ من 400 جم وتصل إلى 25 كجم، مع شرائح الجبن، العسل الطبيعي، والتونة.",
+        analysis: {
+          strengths: [
+            "تغطية مزدوجة لقطاعَي الأفراد (B2C) والمخابز والمطاعم (B2B) بفضل توفر الحليب المجفف حتى وزن 25 كجم والعسل حتى 2.25 كجم.",
+            "اسم عربي أصيل ('الدار') يخلق ألفة وثقة عالية لدى المستهلك في ليبيا والمنطقة العربية.",
+            "تنوع السلة تحت علامة واحدة (حليب مجفف + جبن شرائح + عسل + تونة + قفازات)."
+          ],
+          comparisonInsight: "تتميز علامة 'الدار' عن المراعي وبوك بتوفير الحليب المجفف والجبن والعسل والتونة معاً تحت مظلة واحدة وبأحجام اقتصادية وتجارية كبيرة (2.5 كجم و 25 كجم) تخدم العائلات الكبيرة والمطاعم.",
+          recommendation: "تعزيز التعاقدات مع المخابز ومصانع الحلويات والمطاعم في ليبيا والإمارات لتوريد عبوات حليب الدار (25 كجم) وعسل الدار (2.25 كجم) وشرائح الجبن."
+        },
+        products: [
+          {
+            name: "حليب الدار المجفف (El Dar Instant Milk Powder)",
+            sizes: ["400 g", "900 g", "2.5 kg", "25 kg"],
+            desc: "حليب مجفف سريع الذوبان كامل الدسم غني بالكالسيوم والفيتامينات، متوفر بأحجام منزلية وأحجام جملة للمخابز."
+          },
+          {
+            name: "جبنة شرائح الدار (El Dar Sliced Cheese)",
+            sizes: ["200 g"],
+            desc: "شرائح جبن غنية وسريعة الذوبان مثالية للسندويشات والبرغر."
+          },
+          {
+            name: "عسل الدار الطبيعي (El Dar Honey)",
+            sizes: ["250 g", "500 g", "2.25 kg"],
+            desc: "عسل زهور طبيعي متوفر ببرطمانات زجاجية، عبوات ضاغطة، شكل الدب، وجركن عائلي 2.25 كجم."
+          },
+          {
+            name: "تونة الدار سكيبجاك (El Dar Skipjack Tuna)",
+            sizes: ["160 g"],
+            desc: "تونة سكيبجاك مختارة بعناية ومحفوظة في الزيت النباتي."
+          }
+        ],
+        competitors: [
+          {
+            code: "MARAI",
+            bg: "linear-gradient(135deg, #1d4ed8, #16a34a)",
+            name: "المراعي (Almarai)",
+            market: "الإمارات والخليج 🇦🇪",
+            marketCode: "UAE",
+            theirProduct: "شرائح الجبن، الأجبان، الحليب المجفف، والعسل",
+            vsComparison: "المراعي عملاق إقليمي في التجزئة؛ بينما تتفوق 'الدار' بمرونة الأحجام التجارية (2.5 كجم و 25 كجم للحليب و 2.25 كجم للعسل) والتسعير التنافسي.",
+            followers: "722,400",
+            followersNum: 722400,
+            igHandle: "@almarai",
+            igUrl: "https://www.instagram.com/almarai/",
+            webUrl: "https://www.almarai.com"
+          },
+          {
+            code: "PUCK",
+            bg: "linear-gradient(135deg, #1e3a8a, #dc2626)",
+            name: "بوك (Puck - Arla Foods)",
+            market: "الإمارات وليبيا 🇦🇪🇱🇾",
+            marketCode: "BOTH",
+            theirProduct: "شرائح الجبن، الأجبان الكريمية، والقشطة",
+            vsComparison: "بوك تركز على الأجبان فقط؛ بينما توفر 'الدار' سلة أوسع تشمل الحليب المجفف والعسل والتونة إلى جانب شرائح الجبن.",
+            followers: "170,200",
+            followersNum: 170200,
+            igHandle: "@puckarabia",
+            igUrl: "https://www.instagram.com/puckarabia/",
+            webUrl: "https://www.puckarabia.com"
+          },
+          {
+            code: "JAIED",
+            bg: "linear-gradient(135deg, #b91c1c, #f97316)",
+            name: "شركة الجيد للصناعات الغذائية (Aljaied)",
+            market: "ليبيا 🇱🇾",
+            marketCode: "LY",
+            theirProduct: "الألبان، الأجبان، التونة المعلبة، والعصائر",
+            vsComparison: "منافس مباشر في السوق الليبي يتقاطع مع 'الدار' في الألبان والتونة معاً؛ تتميز 'الدار' بالمنشأ الأوروبي للحليب المجفف.",
+            followers: "20,000+",
+            followersNum: 20000,
+            igHandle: "@aljaiedfood",
+            igUrl: "https://www.instagram.com/aljaiedfood/",
+            webUrl: "https://aljaied.com"
+          },
+          {
+            code: "ARIAF",
+            bg: "linear-gradient(135deg, #065f46, #10b981)",
+            name: "شركة أرياف بلادي (Ariaf Beladi)",
+            market: "ليبيا 🇱🇾",
+            marketCode: "LY",
+            theirProduct: "استيراد الأجبان والألبان الأوروبية في طرابلس ومصراتة",
+            vsComparison: "تختص أرياف بلادي باستيراد الأجبان؛ بينما تمتلك 'الدار' تنوعاً أكبر يشمل العسل والتونة والحليب الفوري.",
+            followers: "9,000+",
+            followersNum: 9000,
+            igHandle: "@ariafbeladi",
+            igUrl: "https://www.instagram.com/ariafbeladi/",
+            webUrl: "https://ariafco.com"
+          },
+          {
+            code: "IFFCO",
+            bg: "linear-gradient(135deg, #0284c7, #2563eb)",
+            name: "مجموعة إيفكو (IFFCO Group)",
+            market: "الإمارات والخليج 🇦🇪",
+            marketCode: "UAE",
+            theirProduct: "الأجبان، الزيوت، السلع الاستهلاكية، وإمدادات المطاعم",
+            vsComparison: "إيفكو تنافس في توريد قطاع المطاعم والتجزئة في الإمارات؛ وتنافسها 'الدار' في الحليب المجفف والعسل وشرائح الجبن.",
+            followers: "12,000+",
+            followersNum: 12000,
+            igHandle: "@iffcogroup",
+            igUrl: "https://www.instagram.com/iffcogroup/",
+            webUrl: "https://www.iffco.com"
+          }
+        ]
+      },
+      {
+        id: "Halibi Dairy",
+        nameAr: "حليبي للألبان (Halibi Dairy)",
+        shortTitle: "Halibi Dairy",
+        subtitle: "حليب مجفف وأجبان أوروبية",
+        url: "https://lacasabusinessgroup.com/halibi-dairy/",
+        accentHex: "#0ea5e9",
+        accentBg: "rgba(14, 165, 233, 0.12)",
+        accentBorder: "rgba(14, 165, 233, 0.35)",
+        origin: "مزارع ومصانع هولندا وألمانيا",
+        category: "الحليب المجفف والأجبان الأوروبية الفاخرة",
+        summary: "علامة ألبان أوروبية فاخرة مصنّعة في هولندا وألمانيا؛ تعتمد بنسبة 100% على الدهون الحيوانية الطبيعية، وخالية تماماً من زيت النخيل والدهون النباتية.",
+        analysis: {
+          strengths: [
+            "ميزة تنافسية ذهبية: 100% دهون حيوانية طبيعية وخالية من زيت النخيل أو الزيوت النباتية المهدرجة (على عكس كثير من بدائل الحليب المجفف الاقتصادية).",
+            "منشأ أوروبي موثوق (هولندا وألمانيا) ومدعم بفيتامينَي A و D3 والكالسيوم والبروتين.",
+            "تدرج أحجام متكامل يطابق المعيار العالمي: علب معدنية 400 جم، 900 جم، 1800 جم، و 2500 جم، بالإضافة إلى شرائح الجبن العادية واللايت والجبن الكريمي."
+          ],
+          comparisonInsight: "تقف علامة Halibi Dairy وجهاً لوجه أمام نيدو (Nestlé Nido) وأنكور (Anchor) بنفس الأحجام القياسية (400g / 900g / 1800g / 2500g)، وتتفوق على العديد من العلامات التجارية الإقليمية بضمان خلوها التام من الدهون النباتية وزيت النخيل.",
+          recommendation: "إبراز شعار '100% دسم حليب طبيعي - بدون زيت نخيل - صُنع في هولندا وألمانيا' بشكل بارز في الحملات الإعلانية ونقاط البيع، لأن المستهلك في ليبيا والإمارات يفرّق بوضوح بين الحليب الأصلي والحليب المعدّل بالزيوت النباتية."
+        },
+        products: [
+          {
+            name: "حليب حليبي المجفف (Halibi Instant Milk Powder Tins)",
+            sizes: ["400 g", "900 g", "1800 g", "2500 g"],
+            desc: "حليب مجفف سريع الذوبان من مزارع هولندا، 100% دهون حيوانية طبيعية، مدعم بفيتامينَي A و D3 بدون زيت نخيل."
+          },
+          {
+            name: "شرائح جبن حليبي (Halibi Sliced Cheese)",
+            sizes: ["200 g", "400 g", "Light 200 g"],
+            desc: "شرائح جبن أوروبية غنية بالكالسيوم والبروتين، متوفرة بالنسخة الكاملة الدسم والنسخة اللايت قليلة الدسم."
+          },
+          {
+            name: "جبنة حليبي الكريمية (Halibi Creamy Cheese)",
+            sizes: ["200 g"],
+            desc: "جبنة كريمية ناعمة قابلة للدهن محضرة من الحليب الأوروبي الطبيعي."
+          }
+        ],
+        competitors: [
+          {
+            code: "NIDO",
+            bg: "linear-gradient(135deg, #eab308, #dc2626)",
+            name: "نيدو (Nestlé Nido)",
+            market: "الإمارات وليبيا 🇦🇪🇱🇾",
+            marketCode: "BOTH",
+            theirProduct: "حليب نيدو المجفف المدعم (400g, 900g, 1800g, 2500g)",
+            vsComparison: "المنافس المباشر الأول في نفس أوزان العلب المعدنية الأربع؛ تنافسه Halibi Dairy بالمنشأ الهولندي النقي والسعر التنافسي.",
+            followers: "44,500",
+            followersNum: 44500,
+            igHandle: "@nidoarabia",
+            igUrl: "https://www.instagram.com/nidoarabia/",
+            webUrl: "https://www.nestle-family.com"
+          },
+          {
+            code: "ANCHOR",
+            bg: "linear-gradient(135deg, #b91c1c, #1e3a8a)",
+            name: "أنكور (Anchor Dairy - Fonterra)",
+            market: "الإمارات وليبيا 🇦🇪🇱🇾",
+            marketCode: "BOTH",
+            theirProduct: "حليب أنكور المجفف كامل الدسم وشرائح الجبن",
+            vsComparison: "أنكور علامة نيوزيلندية، بينما تقدم Halibi Dairy البديل الأوروبي (الهولندي/الألماني) المفضل تقليدياً في سوق ليبيا والمنطقة.",
+            followers: "25,000+",
+            followersNum: 25000,
+            igHandle: "@anchordairy_me",
+            igUrl: "https://www.instagram.com/anchordairy_me/",
+            webUrl: "https://www.anchordairy.com"
+          },
+          {
+            code: "NASEEM",
+            bg: "linear-gradient(135deg, #0284c7, #16a34a)",
+            name: "النسيم للصناعات الغذائية (Al-Naseem Dairy)",
+            market: "ليبيا 🇱🇾",
+            marketCode: "LY",
+            theirProduct: "الحليب السائل، الألبان، الزبادي، والأجبان في ليبيا",
+            vsComparison: "النسيم مهيمن في الألبان الطازجة محلياً في ليبيا، بينما تتفوق Halibi Dairy في فئة الحليب المجفف الهولندي طويل الأمد والأجبان الأوروبية.",
+            followers: "35,000+",
+            followersNum: 35000,
+            igHandle: "@alnaseemdairy",
+            igUrl: "https://www.instagram.com/alnaseemdairy/",
+            webUrl: "https://alnaseemdairy.com"
+          },
+          {
+            code: "MAJAN",
+            bg: "linear-gradient(135deg, #0369a1, #38bdf8)",
+            name: "مجان للصناعات الغذائية (Majan / Al Diyar)",
+            market: "الإمارات والتصدير 🇦🇪",
+            marketCode: "UAE",
+            theirProduct: "حليب مجفف معبأ في دبي (علامتا مجان والديار)",
+            vsComparison: "مجان تعبئ الحليب المجفف في دبي للتصدير؛ بينما تمتلك Halibi Dairy ميزة المنشأ الأوروبي المباشر (هولندا وألمانيا) والخلو من الدهون النباتية.",
+            followers: "5,000+",
+            followersNum: 5000,
+            igHandle: "@majanfood",
+            igUrl: "https://www.instagram.com/majanfood/",
+            webUrl: "https://majanfood.com"
+          },
+          {
+            code: "HBG",
+            bg: "linear-gradient(135deg, #1e293b, #0ea5e9)",
+            name: "مجموعة حسني بي (HB Group - قسم الألبان)",
+            market: "ليبيا 🇱🇾",
+            marketCode: "LY",
+            theirProduct: "استيراد وتوزيع علامات الحليب المجفف والأجبان في ليبيا",
+            vsComparison: "من أكبر موزعي الألبان المستوردة في ليبيا؛ وتنافسهم Halibi Dairy بجودة المنتج الهولندي وتكامل خط الألبان مع تغذية الأطفال.",
+            followers: "10,000+",
+            followersNum: 10000,
+            igHandle: "@hbgroup.ly",
+            igUrl: "https://www.instagram.com/hbgroup.ly/",
+            webUrl: "https://www.hbgroup.ly"
+          }
+        ]
+      },
+      {
+        id: "Halibi Nutrition",
+        nameAr: "حليبي لتغذية الأطفال وجورلاك (Halibi Nutrition)",
+        shortTitle: "Halibi Nutrition",
+        subtitle: "حليب الرضع وحبوب Jourlac",
+        url: "https://lacasabusinessgroup.com/halibi-nutrition/",
+        accentHex: "#a855f7",
+        accentBg: "rgba(168, 85, 247, 0.12)",
+        accentBorder: "rgba(168, 85, 247, 0.35)",
+        origin: "أوروبا",
+        category: "حليب الرضع وأغذية الفطام للأطفال (Infant Formula & Cereals)",
+        summary: "منظومة تغذية متكاملة للرضع والأطفال الصغار تشمل حليب النمو (Halibi Baby 1, 2, Junior) وخط حبوب الأطفال الفاخرة (Jourlac) المدعمة بـ DHA والبروبيوتيك والحديد والزنك.",
+        analysis: {
+          strengths: [
+            "تركيبة علمية متطورة تجمع بين أحماض DHA لتطور الدماغ، والبروبيوتيك (Probiotics) لصحة الجهاز الهضمي، مع الحديد والزنك والفيتامينات.",
+            "خط حبوب أطفال متكامل تحت اسم (Jourlac) يضم 5 أصناف محبوبة في المنطقة (القمح، القمح والعسل، القمح والفواكه، القمح والتمر، والوجبة الليلية Night Time).",
+            "توفير عبوات مزدوجة لحبوب Jourlac: علب معدنية محكمة الإغلاق (275 جم و 370 جم) وعلب كرتون اقتصادية (200 جم)."
+          ],
+          comparisonInsight: "ينافس خط Jourlac علامة سيريلاك (Cerelac) وهيرو بيبي (Hero Baby) مباشرة بنفس النكهات الأكثر طلباً في العالم العربي (خصوصاً القمح والتمر والقمح والعسل)، مع ميزة إضافية هي توفر منتج الوجبة الليلية (Jourlac Night Time 370g).",
+          recommendation: "التسويق الطبي عبر أطباء الأطفال والصيدليات في ليبيا والمنطقة لإبراز احتواء تركيبة Halibi Baby و Jourlac على البروبيوتيك و DHA، وتوزيع عينات مجانية للأمهات."
+        },
+        products: [
+          {
+            name: "حليب الرضع والأطفال (Halibi Baby 1, Baby 2, Junior)",
+            sizes: ["400 g (مراحل 1، 2، 3)"],
+            desc: "حليب المرحلة 1 (من الولادة)، المرحلة 2 (حليب متابعة)، ومرحلة Junior (نمو الأطفال)، مدعم بـ DHA والبروبيوتيك والحديد."
+          },
+          {
+            name: "حبوب الأطفال جورلاك (Jourlac Infant Cereals)",
+            sizes: ["علبة 275 g", "كرتون 200 g"],
+            desc: "أربع نكهات طبيعية: القمح (Wheat)، القمح والعسل (Wheat & Honey)، القمح والفواكه (Wheat & Fruits)، والقمح والتمر (Wheat & Dates)."
+          },
+          {
+            name: "وجبة جورلاك الليلية (Jourlac Night Time)",
+            sizes: ["علبة معدنية 370 g"],
+            desc: "تركيبة حبوب ليلية مخصصة للرضع تساعد على الشبع والنوم الهادئ طوال الليل."
+          }
+        ],
+        competitors: [
+          {
+            code: "CERELAC",
+            bg: "linear-gradient(135deg, #1d4ed8, #eab308)",
+            name: "نستله (سيريلاك Cerelac & حليب نان NAN)",
+            market: "الإمارات وليبيا 🇦🇪🇱🇾",
+            marketCode: "BOTH",
+            theirProduct: "حبوب سيريلاك (قمح، عسل، تمر، فواكه) وحليب نان (1, 2, 3)",
+            vsComparison: "المنافس المباشر الأول لخط حبوب Jourlac وحليب Halibi Baby؛ تنافسه علامتك بتوفير نفس النكهات العربية الأصيلة (التمر والعسل) بالإضافة لوجبة Night Time.",
+            followers: "40,000+",
+            followersNum: 40000,
+            igHandle: "@nestlebabyandmearabia",
+            igUrl: "https://www.instagram.com/nestlebabyandmearabia/",
+            webUrl: "https://www.nestlebabyandme.com"
+          },
+          {
+            code: "HERO",
+            bg: "linear-gradient(135deg, #be123c, #f43f5e)",
+            name: "هيرو بيبي (Hero Baby)",
+            market: "ليبيا وشمال أفريقيا 🇱🇾",
+            marketCode: "LY",
+            theirProduct: "حليب الرضع وحبوب الأطفال بالقمح والعسل والفواكه",
+            vsComparison: "علامة منتشرة بقوة في شمال أفريقيا وليبيا؛ تتفوق Jourlac بتوفير خيارَي العلب المعدنية (275g) والعبوات الكرتونية الاقتصادية (200g).",
+            followers: "110,000+",
+            followersNum: 110000,
+            igHandle: "@herobabyegypt",
+            igUrl: "https://www.instagram.com/herobabyegypt/",
+            webUrl: "https://www.herobaby.com"
+          },
+          {
+            code: "APTAMIL",
+            bg: "linear-gradient(135deg, #0369a1, #2563eb)",
+            name: "أبتاميل وبيبلاك (Aptamil & Bebelac - Danone)",
+            market: "الإمارات وليبيا 🇦🇪🇱🇾",
+            marketCode: "BOTH",
+            theirProduct: "حليب الرضع أبتاميل (1, 2, Junior) وحليب وحبوب بيبلاك",
+            vsComparison: "تعتمد أبتاميل على الترويج الطبي في الصيدليات؛ وتنافسها Halibi Nutrition بتركيبة أوروبية غنية بـ DHA والبروبيوتيك بسعر أكثر ملاءمة للأسر.",
+            followers: "25,000+",
+            followersNum: 25000,
+            igHandle: "@aptamilarabia",
+            igUrl: "https://www.instagram.com/aptamilarabia/",
+            webUrl: "https://www.aptamil.ae"
+          },
+          {
+            code: "ABBOTT",
+            bg: "linear-gradient(135deg, #4338ca, #6366f1)",
+            name: "سيميلاك وبدياشور (Similac - Abbott)",
+            market: "الإمارات وليبيا 🇦🇪🇱🇾",
+            marketCode: "BOTH",
+            theirProduct: "حليب الرضع سيميلاك ومكملات النمو بدياشور",
+            vsComparison: "تركز سيميلاك على الحليب فقط، بينما توفر Halibi Nutrition منظومة متكاملة تشمل حليب المراحل الثلاث وحبوب الفطام Jourlac.",
+            followers: "90,000+",
+            followersNum: 90000,
+            igHandle: "@abbottglobal",
+            igUrl: "https://www.instagram.com/abbottglobal/",
+            webUrl: "https://www.abbottfamily.com.sa"
+          }
+        ]
+      },
+      {
+        id: "Medflo",
+        nameAr: "ميدفلو (Medflo)",
+        shortTitle: "Medflo",
+        subtitle: "القفازات، المناديل، ورول التغليف",
+        url: "https://lacasabusinessgroup.com/medflo/",
+        accentHex: "#14b8a6",
+        accentBg: "rgba(20, 184, 166, 0.12)",
+        accentBorder: "rgba(20, 184, 166, 0.35)",
+        origin: "الإمارات ومصادر عالمية معتمدة",
+        category: "المستلزمات الصحية والورقية وتغليف الأغذية",
+        summary: "علامة المستلزمات الاستهلاكية والصحية للمنازل، المطاعم، المقاهي، الفنادق، والعيادات؛ تشمل قفازات الفينيل السوداء والشفافة، مناديل الوجه، ورولات التغليف.",
+        analysis: {
+          strengths: [
+            "قفازات فينيل خالية من البودرة واللاتكس (Powder-Free & Latex-Free) لا تسبب الحساسية، ومتوفرة باللون الأسود العصري للمطاعم والشيفات وباللون الشفاف.",
+            "رولات تغليف طعام (Cling Film) بمقاس منزلي (100 قدم مربع) ومقاس تجاري ضخم للمطاعم والفنادق (1000 قدم مربع).",
+            "مناديل وجه ثلاثية الطبقات (3-Ply) عالية الكثافة والنعومة (5 عبوات × 450 منديل)."
+          ],
+          comparisonInsight: "تنافس Medflo عمالقة التغليف في الإمارات مثل Hotpack و Falcon Pack في المنتجات الأكثر دوراناً واستهلاكاً يومياً (القفازات، رول التغليف، والمناديل)، مع ميزة إمكانية توزيعها ضمن نفس شبكة توزيع المواد الغذائية لمجموعة لاكاسا للسوبرماركت والمطاعم.",
+          recommendation: "بيع منتجات Medflo بنظام البيع المتقاطع (Cross-Selling) مع المنتجات الغذائية للمطاعم والمقاهي والسوبرماركت التي تشتري التونة والألبان وصوصات Pisttella."
+        },
+        products: [
+          {
+            name: "قفازات ميدفلو الفينيل (Medflo Vinyl Disposable Gloves)",
+            sizes: ["S, M, L, XL", "أسود وشفاف"],
+            desc: "قفازات فينيل للاستخدام الواحد خالية من البودرة واللاتكس، مثالية لتحضير الأطعمة، المطاعم، الصالونات، والتنظيف."
+          },
+          {
+            name: "مناديل الوجه الناعمة (Medflo Soft Facial Tissue)",
+            sizes: ["5 Packs × 450 Sheets", "3-Ply"],
+            desc: "عبوة عائلية مكونة من 5 باكيتات، يحتوي كل باكيت على 450 منديلاً ناعماً ثلاثي الطبقات (150 سحبة)."
+          },
+          {
+            name: "رول تغليف الطعام (Medflo Cling Film)",
+            sizes: ["100 SQFT", "1000 SQFT"],
+            desc: "رول نايلون شفاف عالي الالتصاق لحفظ وتغليف الأطعمة، متوفر بالحجم المنزلي وحجم المطابخ التجارية."
+          }
+        ],
+        competitors: [
+          {
+            code: "FALCON",
+            bg: "linear-gradient(135deg, #1e3a8a, #d97706)",
+            name: "فالكون باك (Falcon Pack - الشارقة)",
+            market: "الإمارات والمنطقة 🇦🇪",
+            marketCode: "UAE",
+            theirProduct: "قفازات فينيل ونايتريل، رولات تغليف Cling Film، ومناديل",
+            vsComparison: "منافس مباشر في الشارقة والإمارات في نفس الأصناف الثلاثة؛ تتميز Medflo بدمجها مع سلة الأغذية لمجموعة لاكاسا.",
+            followers: "49,000+",
+            followersNum: 49000,
+            igHandle: "@falconpack_official",
+            igUrl: "https://www.instagram.com/falconpack_official/",
+            webUrl: "https://falconpack.com"
+          },
+          {
+            code: "HOTPACK",
+            bg: "linear-gradient(135deg, #881337, #f97316)",
+            name: "هوت باك جلوبال (Hotpack Global - دبي)",
+            market: "الإمارات والمنطقة 🇦🇪",
+            marketCode: "UAE",
+            theirProduct: "قفازات، رولات تغليف، مناديل ورقية، وعبوات تغليف للمطاعم",
+            vsComparison: "هوت باك تركز على التغليف الشامل؛ بينما تركز Medflo على الأصناف الثلاثة الأعلى طلباً وسرعة دوران في السوبرماركت والمطابخ.",
+            followers: "25,000+",
+            followersNum: 25000,
+            igHandle: "@hotpackglobal",
+            igUrl: "https://www.instagram.com/hotpackglobal/",
+            webUrl: "https://www.hotpackglobal.com"
+          },
+          {
+            code: "FINE",
+            bg: "linear-gradient(135deg, #0284c7, #dc2626)",
+            name: "فاين الصحية القابضة (Fine Hygienic)",
+            market: "الإمارات وليبيا 🇦🇪🇱🇾",
+            marketCode: "BOTH",
+            theirProduct: "مناديل الوجه ثلاثية الطبقات، ورق المطبخ، ومستلزمات التعقيم",
+            vsComparison: "منافس رئيسي في فئة مناديل الوجه (5×450 منديل 3 طبقات)؛ وتنافسه Medflo بجودة الورق ثلاثي الطبقات والتسعير الاقتصادي.",
+            followers: "30,000+",
+            followersNum: 30000,
+            igHandle: "@finehygienic",
+            igUrl: "https://www.instagram.com/finehygienic/",
+            webUrl: "https://www.finehh.com"
+          },
+          {
+            code: "SAFCO",
+            bg: "linear-gradient(135deg, #0f766e, #0284c7)",
+            name: "سافكو إنترناشيونال (SAFCO HoReCa)",
+            market: "الإمارات 🇦🇪",
+            marketCode: "UAE",
+            theirProduct: "توريد مستلزمات الفنادق والمطاعم والقفازات والتغليف",
+            vsComparison: "موزع رئيسي لقطاع الضيافة في دبي؛ وتنافسه Medflo عبر رولات 1000 SQFT والقفازات السوداء المخصصة للشيفات.",
+            followers: "8,000+",
+            followersNum: 8000,
+            igHandle: "@safcointl",
+            igUrl: "https://www.instagram.com/safcointl/",
+            webUrl: "https://www.safco.ae"
+          }
+        ]
+      },
+      {
+        id: "Pisttella",
+        nameAr: "بيستيلا (Pisttella)",
+        shortTitle: "Pisttella",
+        subtitle: "كريمة وصوص الفستق الإيطالي",
+        url: "https://lacasabusinessgroup.com/pisttella/",
+        accentHex: "#84cc16",
+        accentBg: "rgba(132, 204, 22, 0.12)",
+        accentBorder: "rgba(132, 204, 22, 0.35)",
+        origin: "صقلية — إيطاليا (100% Made in Italy)",
+        category: "كريمة الدهن الإيطالية، صوصات الحلويات، والمكسرات",
+        summary: "علامة إيطالية فاخرة محضرة بوصفات جزيرة صقلية الأصيلة؛ خالية تماماً من زيت النخيل والجلوتين، غير معدلة وراثياً، ومتوفرة بالفعل في كبرى متاجر الإمارات مثل Union Coop و Grandiose.",
+        analysis: {
+          strengths: [
+            "صناعة إيطالية 100% بوصفة صقلية أصلية، وخالية من زيت النخيل (Palm-Oil Free) والجلوتين (Gluten-Free).",
+            "تتواجد فعلياً في أرقى سلاسل التجزئة في الإمارات (مثل تعاونية الاتحاد Union Coop وغرانديوز Grandiose).",
+            "تغطي كلاً من المستهلك النهائي (برطمانات 190 جم ناعمة ومقرمشة + صوص 250 جم) وقطاع المقاهي والحلويات والمخابز (عبوات 1 كجم و 3 كجم)."
+          ],
+          comparisonInsight: "مع الطفرة الهائلة في الطلب على الفستق في الإمارات وليبيا (ترند شوكولاتة دبي والحلويات الشرقية والغربية)، تتفوق Pisttella على نوتيلا ولوتس بكونها خالية من زيت النخيل ومصنعة في إيطاليا، مع توفير عبوات 1 كجم و 3 كجم لمحلات الحلويات والكافيهات.",
+          recommendation: "استغلال ترند حلويات الفستق وشوكولاتة دبي في الإمارات وليبيا عبر تسويق عبوات (1kg و 3kg) لمصانع الشوكولاتة والمخابز والكافيهات، وعمل فيديوهات وصفات قصيرة لصوص الفستق (250g)."
+        },
+        products: [
+          {
+            name: "كريمة الفستق الإيطالية الناعمة والمقرمشة (Pisttella Cream)",
+            sizes: ["190 g", "1 kg", "3 kg"],
+            desc: "كريمة فستق صقلية غنية متوفرة بقوام ناعم (Smooth) أو مقرمش (Crunchy) للإفطار، الكرواسون، وحشوات الحلويات."
+          },
+          {
+            name: "صوص الفستق السائل للحلويات (Pisttella Pistachio Sauce)",
+            sizes: ["250 g"],
+            desc: "صوص فستق إيطالي انسيابي في عبوة ضاغطة لتزيين الوافل، البانكيك، الكريب، والآيس كريم."
+          },
+          {
+            name: "لوز ومكسرات بيستيلا (Pisttella Flavored Almonds)",
+            sizes: ["عبوات سناك فاخرة"],
+            desc: "لوز إيطالي محمص ممزوج بنكهات حلوة ومالحة مستوحاة من المطبخ الإيطالي."
+          }
+        ],
+        competitors: [
+          {
+            code: "NUTELLA",
+            bg: "linear-gradient(135deg, #171717, #dc2626)",
+            name: "نوتيلا (Nutella - Ferrero)",
+            market: "الإمارات وليبيا 🇦🇪🇱🇾",
+            marketCode: "BOTH",
+            theirProduct: "كريمة البندق والكاكاو (عبوات الأفراد وسطول 3kg للمخابز)",
+            vsComparison: "نوتيلا تعتمد على البندق وزيت النخيل؛ بينما تقدم Pisttella كريمة الفستق الصقلي الإيطالية الفاخرة الخالية تماماً من زيت النخيل.",
+            followers: "1,600,000",
+            followersNum: 1600000,
+            igHandle: "@nutella",
+            igUrl: "https://www.instagram.com/nutella/",
+            webUrl: "https://www.nutella.com"
+          },
+          {
+            code: "LOTUS",
+            bg: "linear-gradient(135deg, #b91c1c, #d97706)",
+            name: "لوتس بيسكوف (Lotus Biscoff)",
+            market: "الإمارات وليبيا 🇦🇪🇱🇾",
+            marketCode: "BOTH",
+            theirProduct: "كريمة اللوتس (ناعمة ومقرمشة) وصوص اللوتس السائل",
+            vsComparison: "تتطابق هيكلة منتجات Pisttella (كريمة ناعمة + كريمة مقرمشة + صوص سائل للمقاهي) مع لوتس، لكن بنكهة الفستق الإيطالي الأكثر طلباً حالياً.",
+            followers: "300,000+",
+            followersNum: 300000,
+            igHandle: "@lotusbiscoff",
+            igUrl: "https://www.instagram.com/lotusbiscoff/",
+            webUrl: "https://www.lotusbiscoff.com"
+          },
+          {
+            code: "VINCENTE",
+            bg: "linear-gradient(135deg, #3f6212, #eab308)",
+            name: "فينسنتي الصقلية (Vincente Delicacies)",
+            market: "الإمارات وليبيا 🇦🇪🇱🇾",
+            marketCode: "BOTH",
+            theirProduct: "كريمة الفستق الصقلي الإيطالية (200g)",
+            vsComparison: "منافس إيطالي مباشر في متاجر البريميوم؛ تتفوق Pisttella بتوفير صوص الفستق الضاغط (250g) وأحجام الكافيهات (1kg و 3kg).",
+            followers: "15,000+",
+            followersNum: 15000,
+            igHandle: "@vincente_delicacies",
+            igUrl: "https://www.instagram.com/vincente_delicacies/",
+            webUrl: "https://www.vincentedelicacies.com"
+          },
+          {
+            code: "CHEF",
+            bg: "linear-gradient(135deg, #1e293b, #65a30d)",
+            name: "شيف ميدل إيست (Chef Middle East)",
+            market: "الإمارات والخليج 🇦🇪",
+            marketCode: "UAE",
+            theirProduct: "توريد كريمة الفستق وصوصات الحلويات للفنادق والمقاهي",
+            vsComparison: "موزع رئيسي لقطاع الحلويات في الإمارات؛ وتنافسه Pisttella بعبوات 1 كجم و 3 كجم الإيطالية الموجهة للمخابز والشيفات.",
+            followers: "25,000+",
+            followersNum: 25000,
+            igHandle: "@chefmiddleeast",
+            igUrl: "https://www.instagram.com/chefmiddleeast/",
+            webUrl: "https://www.chefmiddleeast.com"
+          }
+        ]
+      },
+      {
+        id: "Riva",
+        nameAr: "ريفا (Riva)",
+        shortTitle: "Riva",
+        subtitle: "تونة برتغالية في زيت الزيتون",
+        url: "https://lacasabusinessgroup.com/riva",
+        accentHex: "#3b82f6",
+        accentBg: "rgba(59, 130, 246, 0.12)",
+        accentBorder: "rgba(59, 130, 246, 0.35)",
+        origin: "البرتغال",
+        category: "التونة البرتغالية الفاخرة المحفوظة في زيت الزيتون",
+        summary: "علامة مأكولات بحرية أوروبية متخصصة حصرياً في التونة البرية المصطادة من المحيط (Wild-Caught) من البرتغال، والمحفوظة في زيت الزيتون النقي.",
+        analysis: {
+          strengths: [
+            "منشأ برتغالي أصيل (تعد البرتغال من أعرق دول العالم في تعليب التونة الفاخرة في زيت الزيتون).",
+            "توفير نوعَي اللحم الأبيض الفاخر (White Meat Tuna) واللحم الخفيف (Light Meat Tuna) في زيت الزيتون النقي.",
+            "تكامل استراتيجي مع تونة Lacasa وتونة El Dar بحيث تغطي المجموعة كافة الشرائح السعرية في سوق التونة."
+          ],
+          comparisonInsight: "بينما تغطي تونة 'الدار' الشريحة الاقتصادية وتغطي تونة 'لاكاسا' الشريحة المتوسطة والعليا، تأتي تونة 'ريفا' البرتغالية لتنافس مباشرة في فئة البريميوم الأوروبية أمام ريو ماري الإيطالية وراميريز البرتغالية وسيبلو.",
+          recommendation: "تسويق تونة Riva في متاجر الهايبرماركت الكبرى وأقسام الأغذية الأوروبية المستوردة في الإمارات وليبيا مع التركيز على عبارة 'تونة برتغالية برية في زيت الزيتون النقي'."
+        },
+        products: [
+          {
+            name: "تونة ريفا لحم أبيض في زيت الزيتون (Riva White Meat Tuna)",
+            sizes: ["علبة فردية", "3 × 1 Pack"],
+            desc: "تونة برتغالية لحم أبيض مصطادة من المحيط ومحفوظة في زيت الزيتون النقي، متوفرة كعلب فردية أو عبوة توفير ثلاثية."
+          },
+          {
+            name: "تونة ريفا لحم خفيف في زيت الزيتون (Riva Light Meat Tuna)",
+            sizes: ["علبة فردية"],
+            desc: "تونة لحم خفيف غنية بالبروتين وأحماض أوميغا-3 في زيت الزيتون البرتغالي."
+          }
+        ],
+        competitors: [
+          {
+            code: "RIO",
+            bg: "linear-gradient(135deg, #1e3a8a, #f43f5e)",
+            name: "ريو ماري (Rio Mare)",
+            market: "الإمارات وليبيا 🇦🇪🇱🇾",
+            marketCode: "BOTH",
+            theirProduct: "تونة إيطالية في زيت الزيتون (فردي و 3×1)",
+            vsComparison: "المنافس الأوروبي المباشر؛ تتميز Riva بالمنشأ البرتغالي البحري العريق وتوفر خيار اللحم الأبيض الناصع في زيت الزيتون.",
+            followers: "15,000+",
+            followersNum: 15000,
+            igHandle: "@riomareme",
+            igUrl: "https://www.instagram.com/riomareme/",
+            webUrl: "https://www.riomareme.com"
+          },
+          {
+            code: "RAMIREZ",
+            bg: "linear-gradient(135deg, #991b1b, #eab308)",
+            name: "راميريز البرتغالية (Conservas Ramirez)",
+            market: "الإمارات وأوروبا 🇦🇪",
+            marketCode: "UAE",
+            theirProduct: "تونة برتغالية محفوظة في زيت الزيتون",
+            vsComparison: "تشترك مع Riva في نفس المنشأ البرتغالي الفاخر؛ وتتفوق Riva بقوة شبكة توزيع مجموعة لاكاسا في المنطقة العربية.",
+            followers: "10,000+",
+            followersNum: 10000,
+            igHandle: "@conservasramirez",
+            igUrl: "https://www.instagram.com/conservasramirez/",
+            webUrl: "https://www.ramirez.pt"
+          },
+          {
+            code: "SIBLOU",
+            bg: "linear-gradient(135deg, #0369a1, #06b6d4)",
+            name: "سيبلو للمأكولات البحرية (Siblou)",
+            market: "الإمارات وليبيا 🇦🇪🇱🇾",
+            marketCode: "BOTH",
+            theirProduct: "تونة لحم أبيض وخفيف في زيت الزيتون (توزعها مجموعة سفر في ليبيا)",
+            vsComparison: "منافس قوي في كل من الإمارات وليبيا؛ وتتميز Riva بتركيزها الحصري على التونة البرتغالية في زيت الزيتون النقي.",
+            followers: "5,000+",
+            followersNum: 5000,
+            igHandle: "@siblouseafood",
+            igUrl: "https://www.instagram.com/siblouseafood/",
+            webUrl: "https://www.siblou.com"
+          },
+          {
+            code: "MANAR",
+            bg: "linear-gradient(135deg, #0369a1, #eab308)",
+            name: "تونة المنار (El Manar Tuna)",
+            market: "ليبيا وشمال أفريقيا 🇱🇾",
+            marketCode: "LY",
+            theirProduct: "تونة فاخرة في زيت الزيتون",
+            vsComparison: "تنافسها Riva في شريحة المستهلك الباحث عن التونة الأوروبية المستوردة من البرتغال في السوق الليبي.",
+            followers: "10,000+",
+            followersNum: 10000,
+            igHandle: "@manarthon",
+            igUrl: "https://www.instagram.com/manarthon/",
+            webUrl: "https://manarthon.com"
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // FULL 33 B2B COMPANIES DIRECTORY (17 LIBYA + 16 UAE) WITH LOGOS & BRAND MAP
+    // =========================================================================
+    const companiesDirectory = [
+      // LIBYA (17 Companies)
+      { code: "HBG", bg: "#0284c7", name: "مجموعة حسني بي (HB Group)", country: "LY", city: "طرابلس / الخمس", focus: "مصنع تونة جنوب المتوسط، استيراد وتوزيع الألبان والأغذية المبردة والجافة", url: "https://www.hbgroup.ly", myBrands: ["Lacasa", "Riva", "Halibi Dairy", "Halibi Nutrition"] },
+      { code: "SAHL", bg: "#2563eb", name: "مجموعة السهل القابضة (بريما وغالية)", country: "LY", city: "طرابلس", focus: "استيراد وتصنيع التونة المعلبة، الأرز، الزيوت، والسلع التموينية", url: "https://alsahlgroup.com", myBrands: ["Lacasa", "El Dar", "Riva"] },
+      { code: "GHAL", bg: "#1d4ed8", name: "علامة غالية الغذائية (مجموعة السهل)", country: "LY", city: "طرابلس", focus: "تونة غالية، المعلبات الغذائية، والحبوب الأساسية", url: "https://ghalia-sg.com", myBrands: ["Lacasa", "El Dar", "Riva"] },
+      { code: "SAFR", bg: "#0369a1", name: "مجموعة سفر (Safre Group)", country: "LY", city: "طرابلس", focus: "وكيل وموزع علامات التونة (Siblou, Young Captain, Adriana) والمواد الغذائية", url: "https://www.safregroup.com", myBrands: ["Lacasa", "Riva"] },
+      { code: "JAID", bg: "#dc2626", name: "شركة الجيد للصناعات الغذائية (Aljaied)", country: "LY", city: "مصراتة", focus: "إنتاج واستيراد التونة المعلبة، الألبان، الأجبان، العصائر، والزيوت", url: "https://aljaied.com", myBrands: ["Lacasa", "El Dar", "Halibi Dairy", "Riva"] },
+      { code: "NASM", bg: "#16a34a", name: "شركة النسيم للصناعات الغذائية (Al-Naseem)", country: "LY", city: "مصراتة", focus: "الرائد المحلي في صناعة الحليب، الألبان، الأجبان، والعصائر في ليبيا", url: "https://alnaseemdairy.com", myBrands: ["Halibi Dairy", "El Dar"] },
+      { code: "WHIB", bg: "#d97706", name: "مجموعة وهيبة القابضة (Whiba Holding)", country: "LY", city: "طرابلس / مصراتة", focus: "استيراد الأرز، الحبوب، الحليب المجفف، والتونة (سرايا للأغذية / سما ليبيا)", url: "https://www.whibaholding.com", myBrands: ["Lacasa", "El Dar", "Halibi Dairy"] },
+      { code: "BOHR", bg: "#0891b2", name: "شركة البحيرة لاستيراد الأغذية (Albohira)", country: "LY", city: "طرابلس / بنغازي / زليتن", focus: "متخصصة في التونة المعلبة (تونة فريش Tuna Fresh وتونة كينج Tuna King)", url: "https://albohira.ly", myBrands: ["Lacasa", "Riva", "El Dar"] },
+      { code: "MABR", bg: "#059669", name: "شركة المبروكة للاستيراد والتوزيع", country: "LY", city: "طرابلس (جنزور)", focus: "استيراد وتوزيع التونة المعلبة، منتجات الألبان، الأرز، والشاي", url: "https://www.almabroukafoods.com", myBrands: ["Lacasa", "El Dar", "Halibi Dairy"] },
+      { code: "ARIF", bg: "#10b981", name: "شركة أرياف بلادي لاستيراد الأغذية", country: "LY", city: "طرابلس / مصراتة", focus: "استيراد وتوزيع الأجبان والألبان الأوروبية من هولندا وألمانيا", url: "https://ariafco.com", myBrands: ["Halibi Dairy", "El Dar"] },
+      { code: "LIC", bg: "#4f46e5", name: "الشركة الليبية الدولية للأغذية (LIC)", country: "LY", city: "بنغازي", focus: "وكيل ومستورد منتجات الألبان والأجبان والزبدة العالمية (بوك، لورباك، كرافت)", url: "https://lic-ly.com", myBrands: ["Halibi Dairy", "El Dar"] },
+      { code: "BAIT", bg: "#7c3aed", name: "شركة بيتنا (مجموعة الابتكار القابضة)", country: "LY", city: "طرابلس", focus: "استيراد الحليب ومشتقات الألبان والمعلبات والسلع الأساسية", url: "https://alebtekar.ly", myBrands: ["Halibi Dairy", "El Dar", "Lacasa"] },
+      { code: "AZHR", bg: "#ca8a04", name: "شركة الظاهرة ليبيا (Azahera Libya)", country: "LY", city: "طرابلس", focus: "الموزع الرئيسي لتونة المنار (El Manar) والسلع الغذائية في ليبيا", url: "https://azahera.com.ly", myBrands: ["Lacasa", "Riva"] },
+      { code: "MATN", bg: "#b91c1c", name: "شركة المتين الجديد الأول لاستيراد الأغذية", country: "LY", city: "طرابلس", focus: "استيراد التونة الفاخرة، المعلبات، ومشتقات الحليب والأجبان", url: "https://almateen.ly", myBrands: ["Lacasa", "Halibi Dairy", "El Dar"] },
+      { code: "MOHT", bg: "#0284c7", name: "شركة المحيط للأغذية (Al-Mohit Food)", country: "LY", city: "طرابلس", focus: "استيراد وتوزيع العلامات الغذائية والاستهلاكية العالمية في ليبيا", url: "https://almohit.ly", myBrands: ["Lacasa", "El Dar", "Pisttella"] },
+      { code: "AGAR", bg: "#15803d", name: "شركة آغار للأغذية (Agar Food Co.)", country: "LY", city: "طرابلس", focus: "استيراد وتوزيع المواد الغذائية للأسواق المركزية والسوبرماركت", url: "https://www.agarfood.com", myBrands: ["Lacasa", "El Dar", "Pisttella"] },
+      { code: "RIMH", bg: "#b45309", name: "شركة الرماح (Al Rimah - مجموعة النخيل)", country: "LY", city: "طرابلس", focus: "شبكة استيراد وتوزيع واسعة للمواد الغذائية والسلع الاستهلاكية", url: "https://al-rimah.com", myBrands: ["Lacasa", "El Dar", "Halibi Nutrition"] },
+
+      // UAE (16 Companies)
+      { code: "IFFC", bg: "#0284c7", name: "مجموعة إيفكو (IFFCO Group)", country: "UAE", city: "الشارقة / دبي", focus: "تصنيع وتوزيع الأغذية، الألبان، الأجبان، الزيوت، والكريمة", url: "https://www.iffco.com", myBrands: ["El Dar", "Halibi Dairy", "Pisttella"] },
+      { code: "AGTH", bg: "#059669", name: "مجموعة أغذية (Agthia Group)", country: "UAE", city: "أبوظبي / دبي", focus: "صناعة وتوزيع الأغذية والمشروبات والوجبات الخفيفة والسلع الأساسية", url: "https://www.agthia.com", myBrands: ["Lacasa", "El Dar"] },
+      { code: "MAJN", bg: "#0369a1", name: "مجان للصناعات الغذائية (Majan Food)", country: "UAE", city: "دبي", focus: "تصنيع وتعبئة وتصدير الحليب المجفف سريع الذوبان (مجان والديار)", url: "https://majanfood.com", myBrands: ["Halibi Dairy", "El Dar"] },
+      { code: "MAYA", bg: "#dc2626", name: "مجموعة المايا للتوزيع (Al Maya Distribution)", country: "UAE", city: "دبي", focus: "من أكبر مستوردي وموزعي السلع الاستهلاكية والمعلبات في الإمارات", url: "https://almayadistribution.ae", myBrands: ["Lacasa", "Riva", "Pisttella"] },
+      { code: "ESF", bg: "#d97706", name: "الإمارات للأغذية الخفيفة (ESF)", country: "UAE", city: "دبي", focus: "توزيع العلامات الغذائية، المربيات، والسبريد لقطاع التجزئة والـ HoReCa", url: "https://esf-uae.com", myBrands: ["Pisttella", "Lacasa"] },
+      { code: "TMED", bg: "#1e40af", name: "شركة ترانسميد (Transmed)", country: "UAE", city: "دبي", focus: "موزع إقليمي ضخم للسلع الاستهلاكية والأغذية ومستلزمات الأطفال", url: "https://www.transmed.com", myBrands: ["Halibi Nutrition", "Lacasa", "Medflo"] },
+      { code: "TARF", bg: "#b45309", name: "شركة طرفة للتجارة (Tarafa Trading)", country: "UAE", city: "دبي (ديرة)", focus: "استيراد وتصدير التونة المعلبة، الأرز، والشاي لأكثر من 12 دولة", url: "https://tarafate.com", myBrands: ["Lacasa", "Riva", "El Dar"] },
+      { code: "V&E", bg: "#0891b2", name: "شركة V&E لتجارة الأغذية (V&E Foodstuff)", country: "UAE", city: "دبي", focus: "توريد التونة المعلبة (Biyatun / Babarar) والمواد الجافة بالجملة", url: "https://vefood.ae", myBrands: ["Lacasa", "Riva", "El Dar"] },
+      { code: "AGRO", bg: "#15803d", name: "آسيا وأفريقيا للتجارة العامة (Agro Factory)", country: "UAE", city: "دبي (ديرة)", focus: "توريد وتصدير المعلبات الغذائية، الحليب المجفف، والأرز بالجملة", url: "https://www.agro-factory.com", myBrands: ["Lacasa", "Halibi Dairy", "El Dar"] },
+      { code: "SRCE", bg: "#2563eb", name: "سورس إنترناشيونال (Source International)", country: "UAE", city: "دبي", focus: "توريد التونة المعلبة والمجمدة والمأكولات البحرية لسلاسل التوريد", url: "https://sourceinternational.ae", myBrands: ["Lacasa", "Riva"] },
+      { code: "GOLD", bg: "#ca8a04", name: "جولدن لتجارة المواد الغذائية (Golden Foodstuff)", country: "UAE", city: "الشارقة", focus: "استيراد وتصدير التونة، السردين، الأرز، ومنتجات الألبان في الشارقة", url: "https://goldenfoodstufftrading.com", myBrands: ["Lacasa", "El Dar", "Halibi Dairy"] },
+      { code: "HADY", bg: "#0d9488", name: "الهدية لتجارة المواد الغذائية (Al Hadiya)", country: "UAE", city: "دبي / الشارقة", focus: "توريد منتجات الألبان، المعلبات، والحبوب لقطاعات التجزئة والمؤسسات", url: "https://alhadiyafoodstuff.com", myBrands: ["Halibi Dairy", "Lacasa", "El Dar"] },
+      { code: "SAFC", bg: "#0f766e", name: "سافكو إنترناشيونال (SAFCO International)", country: "UAE", city: "دبي (DIP)", focus: "توريد الأغذية ومستلزمات الضيافة والمطاعم والقفازات والتغليف", url: "https://www.safco.ae", myBrands: ["Medflo", "Pisttella", "Lacasa"] },
+      { code: "CHEF", bg: "#4d7c0f", name: "شيف ميدل إيست (Chef Middle East)", country: "UAE", city: "دبي", focus: "توريد الأغذية الفاخرة، صوصات وكريمة الفستق، والمأكولات البحرية للمقاهي", url: "https://www.chefmiddleeast.com", myBrands: ["Pisttella", "Riva"] },
+      { code: "HOTP", bg: "#9f1239", name: "هوت باك جلوبال (Hotpack Global)", country: "UAE", city: "دبي", focus: "تصنيع وتوزيع قفازات الفينيل، رولات تغليف الطعام، والمناديل الورقية", url: "https://www.hotpackglobal.com", myBrands: ["Medflo"] },
+      { code: "FALC", bg: "#1e3a8a", name: "فالكون باك (Falcon Pack)", country: "UAE", city: "الشارقة", focus: "تصنيع وتوزيع قفازات تحضير الطعام، رولات التغليف، والمناديل", url: "https://falconpack.com", myBrands: ["Medflo"] }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    let currentView = "brands"; // "brands" | "instagram" | "directory"
+    let activeBrandId = "Lacasa";
+    let compMarketFilter = "ALL"; // "ALL" | "UAE" | "LY"
+    let igBrandFilter = "ALL";
+    let dirCountryFilter = "ALL";
+
+    // =========================================================================
+    // NIGHT MODE / DAY MODE TOGGLE
+    // =========================================================================
+    function toggleNightMode() {
+      const htmlEl = document.getElementById("root-html");
+      const isDark = htmlEl.classList.contains("dark-mode");
+      if (isDark) {
+        htmlEl.classList.remove("dark-mode");
+        htmlEl.classList.add("light-mode");
+        document.getElementById("theme-icon").textContent = "🌙";
+        document.getElementById("theme-label").textContent = "الوضع الليلي";
+      } else {
+        htmlEl.classList.remove("light-mode");
+        htmlEl.classList.add("dark-mode");
+        document.getElementById("theme-icon").textContent = "☀️";
+        document.getElementById("theme-label").textContent = "الوضع النهاري";
+      }
+    }
+
+    // =========================================================================
+    // MAIN VIEW NAVIGATION
+    // =========================================================================
+    function switchMainView(viewName) {
+      currentView = viewName;
+      ["brands", "instagram", "directory"].forEach(v => {
+        const el = document.getElementById("view-" + v);
+        const btn = document.getElementById("nav-" + v);
+        if (v === viewName) {
+          el.classList.remove("hidden");
+          btn.className = "px-3 py-1.5 rounded-lg transition cursor-pointer bg-amber-500 text-slate-950 font-extrabold shadow-sm";
+        } else {
+          el.classList.add("hidden");
+          btn.className = "px-3 py-1.5 rounded-lg transition cursor-pointer text-[var(--text-secondary)] hover:text-amber-500";
+        }
+      });
+
+      if (viewName === "instagram") renderIgBenchmark();
+      if (viewName === "directory") renderFullDirectory();
+    }
+
+    // =========================================================================
+    // RENDER STEP 1: 7 BRANDS SELECTOR BAR
+    // =========================================================================
+    function renderBrandSelector() {
+      const container = document.getElementById("brand-selector-grid");
+      container.innerHTML = myBrands.map(b => {
+        const isActive = b.id === activeBrandId;
+        return `
+          <button
+            onclick="selectMyBrand('${b.id}')"
+            class="p-3 rounded-2xl text-right transition cursor-pointer flex flex-col justify-between gap-2 ${
+              isActive ? "surface-card ring-2" : "surface-card opacity-80 hover:opacity-100"
+            }"
+            style="${isActive ? `border-color: ${b.accentHex}; box-shadow: 0 0 0 2px ${b.accentHex}; background: ${b.accentBg};` : ""}"
+          >
+            <div class="flex items-center justify-between gap-2">
+              ${getMyBrandLogoSVG(b.id, "w-11 h-11")}
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold" style="background: ${b.accentBg}; color: ${b.accentHex}; border: 1px solid ${b.accentBorder};">
+                ${isActive ? "نشط الآن ✓" : "اختر"}
+              </span>
+            </div>
+            <div>
+              <div class="text-xs sm:text-sm font-extrabold truncate">${b.nameAr}</div>
+              <div class="text-[11px] text-[var(--text-muted)] truncate">${b.subtitle}</div>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectMyBrand(brandId) {
+      activeBrandId = brandId;
+      compMarketFilter = "ALL";
+      renderBrandSelector();
+      renderActiveBrandStage();
+    }
+
+    function setCompMarketFilter(m) {
+      compMarketFilter = m;
+      renderActiveBrandStage();
+    }
+
+    // =========================================================================
+    // RENDER STEP 2: ACTIVE BRAND DASHBOARD (PRODUCTS + ANALYSIS + COMPARISON)
+    // =========================================================================
+    function renderActiveBrandStage() {
+      const b = myBrands.find(x => x.id === activeBrandId) || myBrands[0];
+      const filteredComps = b.competitors.filter(c => {
+        if (compMarketFilter === "ALL") return true;
+        return c.marketCode === compMarketFilter || c.marketCode === "BOTH";
+      });
+
+      const relatedB2B = companiesDirectory.filter(d => d.myBrands.includes(b.id));
+
+      const stage = document.getElementById("active-brand-stage");
+      stage.innerHTML = `
+        <!-- BLOCK A: BRAND HERO & PRODUCTS -->
+        <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-5" style="border-top: 4px solid ${b.accentHex};">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--border-color)] pb-4">
+            <div class="flex items-start sm:items-center gap-4">
+              ${getMyBrandLogoSVG(b.id, "w-16 h-16")}
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 class="text-xl sm:text-2xl font-black">${b.nameAr}</h2>
+                  <span class="px-3 py-0.5 rounded-full text-xs font-bold" style="background: ${b.accentBg}; color: ${b.accentHex}; border: 1px solid ${b.accentBorder};">
+                    ${b.category}
+                  </span>
+                </div>
+                <p class="text-xs sm:text-sm text-[var(--text-secondary)]">${b.summary}</p>
+                <div class="text-xs text-[var(--text-muted)]">🌍 المنشأ والمصادر: <strong>${b.origin}</strong></div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <a href="${b.url}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl text-xs font-extrabold text-white shadow-md hover:opacity-90 transition flex items-center gap-2" style="background: ${b.accentHex};">
+                <span>🔗 فتح صفحة ${b.shortTitle} الرسمية</span>
+                <span class="ltr-num">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Your Brand's Products & Sizes -->
+          <div class="space-y-3">
+            <h3 class="text-sm font-extrabold flex items-center gap-2">
+              <span>📦 أشهر منتجات وأحجام براند ${b.nameAr} (<span class="ltr-num">${b.products.length}</span> خطوط إنتاج):</span>
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+              ${b.products.map(p => `
+                <div class="elevated-box rounded-xl p-4 flex flex-col justify-between gap-3">
+                  <div class="space-y-1.5">
+                    <div class="text-sm font-extrabold">${p.name}</div>
+                    <p class="text-xs text-[var(--text-muted)] leading-relaxed">${p.desc}</p>
+                  </div>
+                  <div class="pt-2 border-t border-[var(--border-color)] flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs text-[var(--text-muted)]">الأحجام:</span>
+                    ${p.sizes.map(sz => `
+                      <span class="ltr-num px-2.5 py-0.5 rounded-lg text-xs font-bold" style="background: ${b.accentBg}; color: ${b.accentHex}; border: 1px solid ${b.accentBorder};">${sz}</span>
+                    `).join("")}
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+
+        <!-- BLOCK B: CLEAR STRATEGIC & SWOT ANALYSIS FOR YOUR BRAND -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <!-- Competitive Strengths -->
+          <div class="surface-card rounded-2xl p-5 space-y-3 border-r-4 border-emerald-500">
+            <div class="flex items-center gap-2 text-emerald-500 font-extrabold text-sm">
+              <span>💎</span>
+              <span>نقاط القوة في براندك (${b.shortTitle})</span>
+            </div>
+            <ul class="space-y-2 text-xs text-[var(--text-secondary)]">
+              ${b.analysis.strengths.map(st => `
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-500 font-bold mt-0.5">✓</span>
+                  <span>${st}</span>
+                </li>
+              `).join("")}
+            </ul>
+          </div>
+
+          <!-- Competitive Position vs Rivals -->
+          <div class="surface-card rounded-2xl p-5 space-y-3 border-r-4 border-amber-500">
+            <div class="flex items-center gap-2 text-amber-500 font-extrabold text-sm">
+              <span>⚖️</span>
+              <span>خلاصة المقارنة مع المنافسين</span>
+            </div>
+            <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+              ${b.analysis.comparisonInsight}
+            </p>
+          </div>
+
+          <!-- Actionable Recommendation -->
+          <div class="surface-card rounded-2xl p-5 space-y-3 border-r-4 border-sky-500">
+            <div class="flex items-center gap-2 text-sky-500 font-extrabold text-sm">
+              <span>🚀</span>
+              <span>توصية النمو في الإمارات وليبيا</span>
+            </div>
+            <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+              ${b.analysis.recommendation}
+            </p>
+          </div>
+        </div>
+
+        <!-- BLOCK C: HEAD-TO-HEAD COMPARISON TABLE (YOUR BRAND VS COMPETITOR BRANDS) -->
+        <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border-color)] pb-4">
+            <div>
+              <span class="text-xs font-bold" style="color: ${b.accentHex};">المقارنة المباشرة وجهاً لوجه</span>
+              <h3 class="text-base sm:text-lg font-extrabold mt-0.5">
+                براندك (${b.nameAr}) في مواجهة البراندات والشركات المنافسة (<span class="ltr-num">${filteredComps.length}</span>)
+              </h3>
+            </div>
+
+            <!-- Market Filter -->
+            <div class="flex items-center gap-1.5 text-xs">
+              <span class="text-[var(--text-muted)] font-semibold">فلترة حسب السوق:</span>
+              <button onclick="setCompMarketFilter('ALL')" class="px-3 py-1.5 rounded-xl font-bold cursor-pointer ${compMarketFilter === 'ALL' ? 'bg-amber-500 text-slate-950' : 'elevated-box'}">الكل</button>
+              <button onclick="setCompMarketFilter('UAE')" class="px-3 py-1.5 rounded-xl font-bold cursor-pointer ${compMarketFilter === 'UAE' ? 'bg-amber-500 text-slate-950' : 'elevated-box'}">الإمارات 🇦🇪</button>
+              <button onclick="setCompMarketFilter('LY')" class="px-3 py-1.5 rounded-xl font-bold cursor-pointer ${compMarketFilter === 'LY' ? 'bg-amber-500 text-slate-950' : 'elevated-box'}">ليبيا 🇱🇾</button>
+            </div>
+          </div>
+
+          <!-- Comparison Cards List -->
+          <div class="space-y-3">
+            ${filteredComps.map(c => `
+              <div class="elevated-box rounded-2xl p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center hover:border-amber-500/60 transition">
+                <!-- Col 1: Competitor Logo & Identity (3 cols) -->
+                <div class="lg:col-span-3 flex items-center gap-3">
+                  ${getCompetitorLogoSVG(c.code, c.bg)}
+                  <div class="min-w-0">
+                    <div class="text-sm font-extrabold truncate">${c.name}</div>
+                    <div class="text-xs text-[var(--text-muted)] mt-0.5">${c.market}</div>
+                  </div>
+                </div>
+
+                <!-- Col 2: Their Product vs Your Brand Comparison (5 cols) -->
+                <div class="lg:col-span-5 space-y-1.5 border-t lg:border-t-0 lg:border-r lg:border-l border-[var(--border-color)] pt-2 lg:pt-0 lg:px-4">
+                  <div class="text-xs">
+                    <span class="font-bold text-[var(--text-muted)]">منتج المنافس:</span>
+                    <span class="font-semibold text-[var(--text-primary)]"> ${c.theirProduct}</span>
+                  </div>
+                  <div class="text-xs p-2 rounded-lg soft-box">
+                    <strong style="color: ${b.accentHex};">تقييم المقارنة مع ${b.shortTitle}:</strong>
+                    <span class="text-[var(--text-secondary)]"> ${c.vsComparison}</span>
+                  </div>
+                </div>
+
+                <!-- Col 3: Instagram Followers & Direct Links (4 cols) -->
+                <div class="lg:col-span-4 flex flex-wrap sm:flex-nowrap items-center justify-between lg:justify-end gap-2">
+                  <div class="px-3 py-1.5 rounded-xl soft-box text-center shrink-0">
+                    <div class="text-[10px] text-[var(--text-muted)]">متابعو إنستغرام</div>
+                    <div class="text-xs font-extrabold text-pink-500">
+                      📸 <span class="ltr-num">${c.followers}</span>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-1.5">
+                    <a href="${c.igUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl text-xs font-bold elevated-box hover:border-pink-500 transition flex items-center gap-1" title="فتح حساب إنستغرام">
+                      <span class="ltr-num">${c.igHandle}</span>
+                      <span class="ltr-num text-pink-500">↗</span>
+                    </a>
+                    <a href="${c.webUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 hover:bg-amber-400 transition flex items-center gap-1">
+                      <span>🌐 الموقع</span>
+                      <span class="ltr-num">↗</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <!-- BLOCK D: B2B IMPORTERS & DISTRIBUTORS COMPETING IN THIS BRAND'S SECTOR -->
+        <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-color)] pb-3">
+            <div>
+              <span class="text-xs font-bold text-sky-500">شركات الاستيراد والتوزيع والتصنيع (B2B)</span>
+              <h3 class="text-base font-extrabold mt-0.5">
+                الشركات العاملة في نفس قطاع براند ${b.nameAr} في ليبيا 🇱🇾 والإمارات 🇦🇪 (<span class="ltr-num">${relatedB2B.length}</span> شركة)
+              </h3>
+            </div>
+            <button onclick="switchMainView('directory')" class="text-xs font-bold text-amber-500 hover:underline cursor-pointer">
+              عرض دليل الـ <span class="ltr-num">33</span> شركة بالكامل ←
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            ${relatedB2B.map(comp => `
+              <div class="elevated-box rounded-xl p-3.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  ${getCompetitorLogoSVG(comp.code, comp.bg)}
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-xs">${comp.country === 'LY' ? '🇱🇾' : '🇦🇪'}</span>
+                      <span class="text-xs font-extrabold truncate">${comp.name}</span>
+                    </div>
+                    <div class="text-[11px] text-[var(--text-muted)] truncate">${comp.focus}</div>
+                  </div>
+                </div>
+                <a href="${comp.url}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 hover:bg-amber-400 shrink-0">
+                  الموقع <span class="ltr-num">↗</span>
+                </a>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // RENDER VIEW 2: INSTAGRAM FOLLOWERS BENCHMARK
+    // =========================================================================
+    function renderIgBenchmark() {
+      const filterBar = document.getElementById("ig-filter-bar");
+      const allBtn = `<button onclick="setIgBrandFilter('ALL')" class="px-3 py-1.5 rounded-xl font-bold cursor-pointer ${igBrandFilter === 'ALL' ? 'bg-pink-600 text-white' : 'elevated-box'}">كل البراندات (7)</button>`;
+      const brandBtns = myBrands.map(b => `
+        <button onclick="setIgBrandFilter('${b.id}')" class="px-3 py-1.5 rounded-xl font-bold cursor-pointer ${igBrandFilter === b.id ? 'bg-pink-600 text-white' : 'elevated-box'}">منافسو ${b.shortTitle}</button>
+      `).join("");
+      filterBar.innerHTML = allBtn + brandBtns;
+
+      // Deduplicate competitors across brands
+      const map = new Map();
+      myBrands.forEach(b => {
+        if (igBrandFilter !== "ALL" && b.id !== igBrandFilter) return;
+        b.competitors.forEach(c => {
+          if (!map.has(c.name)) {
+            map.set(c.name, { ...c, myBrandsList: [b.shortTitle] });
+          } else {
+            const existing = map.get(c.name);
+            if (!existing.myBrandsList.includes(b.shortTitle)) {
+              existing.myBrandsList.push(b.shortTitle);
+            }
+          }
+        });
+      });
+
+      const list = Array.from(map.values()).sort((a, b) => b.followersNum - a.followersNum);
+      const maxFollowers = Math.max(...list.map(x => x.followersNum), 1);
+
+      const container = document.getElementById("ig-chart-list");
+      container.innerHTML = list.map((item, idx) => {
+        const pct = Math.max(6, Math.round((Math.sqrt(item.followersNum) / Math.sqrt(maxFollowers)) * 100));
+        return `
+          <div class="elevated-box rounded-xl p-3.5 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="w-6 h-6 rounded-full soft-box flex items-center justify-center text-xs font-bold ltr-num">${idx + 1}</span>
+                ${getCompetitorLogoSVG(item.code, item.bg)}
+                <div>
+                  <div class="text-sm font-extrabold">${item.name}</div>
+                  <div class="text-xs text-[var(--text-muted)]">ينافس برانداتك: <strong class="text-amber-500">${item.myBrandsList.join(" ، ")}</strong> | ${item.market}</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <div class="px-3 py-1 rounded-xl soft-box text-right">
+                  <span class="text-xs font-extrabold text-pink-500 ltr-num">${item.followers}</span>
+                  <span class="text-xs text-[var(--text-muted)]"> متابع</span>
+                </div>
+                <a href="${item.igUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-pink-600 text-white hover:bg-pink-500 transition">
+                  <span class="ltr-num">${item.igHandle}</span> <span class="ltr-num">↗</span>
+                </a>
+                <a href="${item.webUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl text-xs font-bold elevated-box hover:border-amber-500 transition">
+                  🌐 الموقع <span class="ltr-num">↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="w-full h-2.5 rounded-full soft-box overflow-hidden">
+              <div class="h-full rounded-full" style="width: ${pct}%; background: linear-gradient(90deg, #ec4899, #f59e0b);"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setIgBrandFilter(bId) {
+      igBrandFilter = bId;
+      renderIgBenchmark();
+    }
+
+    // =========================================================================
+    // RENDER VIEW 3: FULL 33 COMPANIES DIRECTORY
+    // =========================================================================
+    function setDirectoryCountry(c) {
+      dirCountryFilter = c;
+      renderFullDirectory();
+    }
+
+    function renderFullDirectory() {
+      ["ALL", "LY", "UAE"].forEach(code => {
+        const btn = document.getElementById("dir-c-" + code);
+        if (btn) {
+          btn.className = `px-3 py-2 rounded-xl font-bold cursor-pointer text-xs ${
+            dirCountryFilter === code ? "bg-amber-500 text-slate-950" : "elevated-box"
+          }`;
+        }
+      });
+
+      const q = (document.getElementById("dir-search-input").value || "").trim().toLowerCase();
+      const filtered = companiesDirectory.filter(d => {
+        const matchCountry = dirCountryFilter === "ALL" || d.country === dirCountryFilter;
+        const matchQuery = !q || d.name.toLowerCase().includes(q) || d.focus.toLowerCase().includes(q) || d.city.toLowerCase().includes(q) || d.myBrands.join(" ").toLowerCase().includes(q);
+        return matchCountry && matchQuery;
+      });
+
+      const grid = document.getElementById("full-directory-grid");
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-3 p-8 text-center text-sm text-[var(--text-muted)] elevated-box rounded-2xl">لا توجد شركات مطابقة لبحثك.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(d => `
+        <div class="elevated-box rounded-2xl p-4 flex flex-col justify-between gap-3 hover:border-amber-500/60 transition">
+          <div class="space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-3">
+                ${getCompetitorLogoSVG(d.code, d.bg)}
+                <div>
+                  <h3 class="text-sm font-extrabold">${d.name}</h3>
+                  <div class="text-xs text-[var(--text-muted)]">${d.country === 'LY' ? '🇱🇾 ليبيا' : '🇦🇪 الإمارات'} — ${d.city}</div>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-xs text-[var(--text-secondary)] leading-relaxed">${d.focus}</p>
+
+            <div class="flex flex-wrap items-center gap-1 pt-1">
+              <span class="text-[11px] text-[var(--text-muted)]">تنافس برانداتك:</span>
+              ${d.myBrands.map(mb => `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold soft-box text-amber-500">${mb}</span>`).join("")}
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-[var(--border-color)] flex items-center justify-between">
+            <span class="text-xs text-[var(--text-muted)] ltr-num">${d.url.replace('https://', '').replace('www.', '')}</span>
+            <a href="${d.url}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 hover:bg-amber-400 transition">
+              🌐 زيارة الموقع <span class="ltr-num">↗</span>
+            </a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // CSV EXCEL EXPORT
+    // =========================================================================
+    function exportCSV() {
+      const rows = [
+        ["القسم", "براندك (Lacasa Group)", "اسم المنتج / الشركة المنافسة", "السوق", "التفاصيل والمقارنة", "الموقع الرسمي", "حساب إنستغرام", "عدد المتابعين"]
+      ];
+
+      myBrands.forEach(b => {
+        b.products.forEach(p => {
+          rows.push(["منتجات برانداتي", b.nameAr, p.name, b.origin, `${p.desc} (${p.sizes.join(" | ")})`, b.url, "-", "-"]);
+        });
+        b.competitors.forEach(c => {
+          rows.push(["مقارنة المنافسين المباشرين", b.nameAr, c.name, c.market, `${c.theirProduct} — ${c.vsComparison}`, c.webUrl, c.igUrl, c.followers]);
+        });
+      });
+
+      companiesDirectory.forEach(d => {
+        rows.push(["دليل شركات الاستيراد والتوزيع", d.myBrands.join(" + "), d.name, `${d.country === 'LY' ? 'ليبيا' : 'الإمارات'} (${d.city})`, d.focus, d.url, "-", "-"]);
+      });
+
+      const csvContent = "\uFEFF" + rows.map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "lacasa_my_brands_competitors_analysis.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    // INITIALIZE DASHBOARD
+    switchMainView("brands");
+    renderBrandSelector();
+    renderActiveBrandStage();
+  </script>
+</body>
+</html>

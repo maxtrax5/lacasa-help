@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خطة التسويق التواصلي والمعارض — سوق الإمارات | Lacasa Business Group</title>
+  <style>
+    :root {
+      --bg-page: #F4F6FA;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --text-main: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+      --border-color: #E2E8F0;
+      --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --header-bg: rgba(255, 255, 255, 0.95);
+
+      --c-lacasa: #B91C1C;
+      --c-lacasa-bg: #FEF2F2;
+      --c-gold: #D97706;
+      --c-gold-bg: #FFFBEB;
+      --c-pisttella: #15803D;
+      --c-pisttella-bg: #F0FDF4;
+      --c-halibi: #0284C7;
+      --c-halibi-bg: #F0F9FF;
+      --c-riva: #0F766E;
+      --c-riva-bg: #F0FDFA;
+      --c-eldar: #C2410C;
+      --c-eldar-bg: #FFF7ED;
+      --c-medflo: #4338CA;
+      --c-medflo-bg: #EEF2FF;
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #0B1120;
+      --bg-surface: #151F32;
+      --bg-subtle: #1E293B;
+      --text-main: #F8FAFC;
+      --text-secondary: #E2E8F0;
+      --text-muted: #94A3B8;
+      --border-color: #26354D;
+      --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --header-bg: rgba(15, 23, 42, 0.95);
+
+      --c-lacasa: #EF4444;
+      --c-lacasa-bg: rgba(239, 68, 68, 0.14);
+      --c-gold: #F59E0B;
+      --c-gold-bg: rgba(245, 158, 11, 0.14);
+      --c-pisttella: #22C55E;
+      --c-pisttella-bg: rgba(34, 197, 94, 0.14);
+      --c-halibi: #38BDF8;
+      --c-halibi-bg: rgba(56, 189, 248, 0.14);
+      --c-riva: #2DD4BF;
+      --c-riva-bg: rgba(45, 212, 191, 0.14);
+      --c-eldar: #FB923C;
+      --c-eldar-bg: rgba(251, 146, 60, 0.14);
+      --c-medflo: #818CF8;
+      --c-medflo-bg: rgba(129, 140, 248, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.7;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .num, .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--header-bg);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand-header { display: flex; align-items: center; gap: 12px; }
+    .country-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--c-lacasa-bg);
+      color: var(--c-lacasa);
+      border: 1px solid var(--c-lacasa);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+    .topbar-title h1 { font-size: 1.1rem; font-weight: 800; color: var(--text-main); }
+    .topbar-title p { font-size: 0.76rem; color: var(--text-muted); }
+    .toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      transition: all 0.2s ease;
+    }
+    .btn:hover { border-color: var(--c-gold); }
+    .btn-primary {
+      background: linear-gradient(135deg, #B91C1C, #991B1B);
+      color: #FFFFFF;
+      border-color: #B91C1C;
+    }
+    .btn-theme {
+      background: var(--c-gold-bg);
+      color: var(--c-gold);
+      border-color: var(--c-gold);
+    }
+    .slide-pill {
+      padding: 5px 12px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: var(--c-lacasa);
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 10px 24px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      overflow-x: auto;
+    }
+    .tab-item {
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .tab-item.active {
+      background: linear-gradient(135deg, #B91C1C, #D97706);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(185, 28, 28, 0.25);
+    }
+    .deck-container {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 24px 36px;
+      flex: 1;
+    }
+    .slide { display: none; animation: fadeIn 0.25s ease; }
+    .slide.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .slide-header {
+      margin-bottom: 18px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 12px;
+    }
+    .slide-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: var(--c-gold-bg);
+      color: var(--c-gold);
+      margin-bottom: 5px;
+    }
+    .slide-title { font-size: 1.5rem; font-weight: 900; color: var(--text-main); }
+    .slide-subtitle { font-size: 0.9rem; color: var(--text-muted); margin-top: 2px; }
+    .logos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media screen and (max-width: 760px) { .logos-grid, .kpi-row, .analytics-grid, .cards-2, .cards-3 { grid-template-columns: 1fr !important; } }
+    .brand-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .brand-card-top { display: flex; align-items: center; gap: 12px; }
+    .brand-logo-box {
+      width: 58px;
+      height: 58px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-info h3 { font-size: 1.08rem; font-weight: 800; color: var(--text-main); }
+    .brand-tag { font-size: 0.73rem; padding: 2px 9px; border-radius: 999px; font-weight: 700; display: inline-block; margin-top: 2px; }
+    .brand-desc { font-size: 0.86rem; color: var(--text-secondary); }
+    .brand-angle {
+      font-size: 0.81rem;
+      padding: 7px 11px;
+      border-radius: 9px;
+      background: var(--bg-subtle);
+      border-right: 3px solid var(--c-gold);
+      color: var(--text-main);
+      font-weight: 600;
+    }
+    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+    .kpi-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 13px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-card);
+      border-top: 4px solid var(--c-lacasa);
+    }
+    .kpi-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 700; }
+    .kpi-val { font-size: 1.6rem; font-weight: 900; color: var(--text-main); margin: 3px 0; }
+    .kpi-note { font-size: 0.76rem; color: var(--c-pisttella); font-weight: 700; }
+    .analytics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .chart-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+    .chart-card h3 { font-size: 1rem; font-weight: 800; margin-bottom: 12px; color: var(--text-main); }
+    .bar-group { margin-bottom: 12px; }
+    .bar-header { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 700; margin-bottom: 4px; color: var(--text-secondary); }
+    .bar-track { width: 100%; height: 10px; background: var(--bg-subtle); border-radius: 999px; overflow: hidden; border: 1px solid var(--border-color); }
+    .bar-fill { height: 100%; border-radius: 999px; }
+    .clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-surface);
+      border-radius: 13px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-color);
+    }
+    .clean-table th {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-weight: 800;
+      text-align: right;
+      padding: 11px 14px;
+      font-size: 0.85rem;
+      border-bottom: 2px solid var(--border-color);
+    }
+    .clean-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      vertical-align: middle;
+    }
+    .clean-table tr:last-child td { border-bottom: none; }
+    .cards-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .idea-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card);
+    }
+    .idea-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      font-weight: 900;
+      font-size: 0.8rem;
+      margin-left: 8px;
+    }
+    .idea-card h3 { font-size: 1rem; font-weight: 800; color: var(--text-main); margin-bottom: 8px; display: flex; align-items: center; }
+    .idea-card p, .idea-card li { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.65; }
+    .idea-card ul { padding-right: 18px; margin-top: 5px; }
+    .idea-result {
+      margin-top: 9px;
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--c-pisttella-bg);
+      color: var(--c-pisttella);
+    }
+    @page { size: A4 landscape; margin: 8mm; }
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body { background: var(--bg-page) !important; }
+      .topbar, .nav-tabs { display: none !important; }
+      .deck-container { max-width: 100% !important; padding: 0 !important; }
+      .slide {
+        display: block !important;
+        opacity: 1 !important;
+        animation: none !important;
+        transform: none !important;
+        page-break-after: always;
+        break-after: page;
+        page-break-inside: avoid;
+        padding: 10px 14px !important;
+        height: 188mm;
+        max-height: 188mm;
+        overflow: hidden;
+      }
+      .slide-header { margin-bottom: 12px !important; padding-bottom: 8px !important; }
+      .slide-title { font-size: 1.35rem !important; }
+      .logos-grid { gap: 10px !important; }
+      .brand-card { padding: 11px 14px !important; gap: 6px !important; }
+      .brand-logo-box { width: 48px !important; height: 48px !important; }
+      .clean-table th, .clean-table td { padding: 7px 10px !important; font-size: 0.78rem !important; }
+      .idea-card { padding: 12px 14px !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand-header">
+      <svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="64" height="64" rx="14" fill="#991B1B"/>
+        <rect x="3" y="3" width="58" height="58" rx="11" stroke="#F59E0B" stroke-width="2"/>
+        <path d="M18 42L24 22L32 33L40 22L46 42H18Z" fill="#F59E0B"/>
+        <text x="32" y="54" text-anchor="middle" fill="#FFFFFF" font-family="Arial" font-weight="900" font-size="10">LACASA</text>
+      </svg>
+      <div class="topbar-title">
+        <h1>خطة التسويق التواصلي والمعارض — سوق الإمارات</h1>
+        <p>مجموعة <span class="ltr">Lacasa Business Group</span> • استراتيجية زيادة المتابعين والتفاعل</p>
+      </div>
+      <span class="country-chip">
+        <svg width="20" height="14" viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg" style="border-radius:3px;">
+          <rect width="24" height="5.33" fill="#00732F"/>
+          <rect y="5.33" width="24" height="5.33" fill="#FFFFFF"/>
+          <rect y="10.66" width="24" height="5.34" fill="#000000"/>
+          <rect width="6.5" height="16" fill="#FF0000"/>
+        </svg>
+        <span>الإمارات <span class="ltr">UAE</span></span>
+      </span>
+    </div>
+
+    <div class="toolbar">
+      <button class="btn btn-theme" onclick="toggleTheme()" id="themeBtn">🌙 الوضع الليلي</button>
+      <button class="btn" onclick="prevSlide()">◀ السابق</button>
+      <span class="slide-pill"><span class="num" id="slideCount">1 / 7</span></span>
+      <button class="btn btn-primary" onclick="nextSlide()">التالي ▶</button>
+      <button class="btn" onclick="window.print()">🖨️ حفظ <span class="ltr">PDF</span></button>
+    </div>
+  </header>
+
+  <nav class="nav-tabs">
+    <button class="tab-item active" onclick="showSlide(0)">01. لوجوهات وهوية البراندات</button>
+    <button class="tab-item" onclick="showSlide(1)">02. التحليلات السوقية في الإمارات</button>
+    <button class="tab-item" onclick="showSlide(2)">03. الشيفات والإنفلونسرز لكل براند</button>
+    <button class="tab-item" onclick="showSlide(3)">04. جدول المعارض والمؤتمرات السنوي</button>
+    <button class="tab-item" onclick="showSlide(4)">05. أفكار التسويق بالمحادثات والـ DM</button>
+    <button class="tab-item" onclick="showSlide(5)">06. حملات الشيفات والسوبرماركت</button>
+    <button class="tab-item" onclick="showSlide(6)">07. خطة التنفيذ ومؤشرات الأداء</button>
+  </nav>
+
+  <main class="deck-container">
+    <!-- SLIDE 1 -->
+    <section class="slide active">
+      <div class="slide-header">
+        <div>
+          <span class="slide-badge">الشريحة <span class="num">01</span> — محفظة العلامات التجارية</span>
+          <h2 class="slide-title">هوية ولوجوهات براندات <span class="ltr">Lacasa Business Group</span> في الإمارات</h2>
+          <p class="slide-subtitle">توظيف نقاط القوة الفريدة لكل براند في بناء محتوى تفاعلي يجذب المتابعين على <span class="ltr">Instagram</span> و <span class="ltr">TikTok</span></p>
+        </div>
+      </div>
+
+      <div class="logos-grid">
+        <div class="brand-card" style="border-top: 4px solid var(--c-lacasa);">
+          <div class="brand-card-top">
+            <div class="brand-logo-box" style="background: linear-gradient(135deg, #991B1B, #B91C1C);">
+              <svg width="44" height="44" viewBox="0 0 60 60">
+                <circle cx="30" cy="22" r="10" fill="#F59E0B"/>
+                <path d="M16 24C22 14 38 14 44 24" stroke="#FFF" stroke-width="2.5" fill="none"/>
+                <text x="30" y="47" text-anchor="middle" fill="#FFFFFF" font-family="Arial" font-weight="900" font-size="11">LACASA</text>
+              </svg>
+            </div>
+            <div class="brand-info">
+              <h3>لا كاسا <span class="ltr">LACASA</span></h3>
+              <span class="brand-tag" style="background: var(--c-lacasa-bg); color: var(--c-lacasa);">البراند الرئيسي للمجموعة</span>
+            </div>
+          </div>
+          <p class="brand-desc">أرز برتغالي فاخر (حبة طويلة)، تونة أطلسية مختارة يدوياً، وعسل إماراتي نقي بعبوة <span class="ltr">Upside Down Squeeze</span> المقلوبة.</p>
+          <div class="brand-angle">الرسالة: "من المجبوس والبرياني الأصيل إلى الفطور الصحي بدون نقطة فوضى"</div>
+        </div>
+
+        <div class="brand-card" style="border-top: 4px solid var(--c-pisttella);">
+          <div class="brand-card-top">
+            <div class="brand-logo-box" style="background: linear-gradient(135deg, #166534, #15803D);">
+              <svg width="44" height="44" viewBox="0 0 60 60">
+                <ellipse cx="26" cy="22" rx="7" ry="10" transform="rotate(-15 26 22)" fill="#86EFAC"/>
+                <ellipse cx="35" cy="22" rx="7" ry="10" transform="rotate(15 35 22)" fill="#FDE047"/>
+                <text x="30" y="47" text-anchor="middle" fill="#FFFFFF" font-family="Arial" font-weight="900" font-size="9.5">PISTTELLA</text>
+              </svg>
+            </div>
+            <div class="brand-info">
+              <h3>بيستيلا <span class="ltr">PISTTELLA</span></h3>
+              <span class="brand-tag" style="background: var(--c-pisttella-bg); color: var(--c-pisttella);">كريمة الفستق الإيطالية</span>
+            </div>
+          </div>
+          <p class="brand-desc">كريمة فستق إيطالية فاخرة بمكونات طبيعية، خالية تماماً من زيت النخيل ومن السكر المضاف.</p>
+          <div class="brand-angle" style="border-right-color: var(--c-pisttella);">الرسالة: "تريند حلويات الفستق في دبي بمذاق إيطالي صحي بدون تأنيب ضمير"</div>
+        </div>
+
+        <div class="brand-card" style="border-top: 4px solid var(--c-halibi);">
+          <div class="brand-card-top">
+            <div class="brand-logo-box" style="background: linear-gradient(135deg, #0369A1, #0284C7);">
+              <svg width="44" height="44" viewBox="0 0 60 60">
+                <path d="M30 12C24 20 20 25 20 30C20 35.5 24.5 40 30 40C35.5 40 40 35.5 40 30C40 25 36 20 30 12Z" fill="#FFFFFF"/>
+                <text x="30" y="51" text-anchor="middle" fill="#FFFFFF" font-family="Arial" font-weight="900" font-size="11">HALIBI</text>
+              </svg>
+            </div>
+            <div class="brand-info">
+              <h3>حليبي <span class="ltr">HALIBI</span></h3>
+              <span class="brand-tag" style="background: var(--c-halibi-bg); color: var(--c-halibi);">الألبان والأجبان والتغذية</span>
+            </div>
+          </div>
+          <p class="brand-desc">أجبان شرائح، أجبان كريمية غنية، وحليب بودرة فوري مدعم بالفيتامينات والمعادن.</p>
+          <div class="brand-angle" style="border-right-color: var(--c-halibi);">الرسالة: "فطور الصباح المثالي وشريك الأمهات الأول في اللانش بوكس المدرسي"</div>
+        </div>
+
+        <div class="brand-card" style="border-top: 4px solid var(--c-riva);">
+          <div class="brand-card-top">
+            <div class="brand-logo-box" style="background: linear-gradient(135deg, #115E59, #0F766E);">
+              <svg width="44" height="44" viewBox="0 0 60 60">
+                <path d="M14 25C22 17 36 17 46 25C36 33 22 33 14 25Z" fill="#5EEAD4"/>
+                <polygon points="44,25 51,19 51,31" fill="#5EEAD4"/>
+                <text x="30" y="48" text-anchor="middle" fill="#FFFFFF" font-family="Arial" font-weight="900" font-size="12">RIVA</text>
+              </svg>
+            </div>
+            <div class="brand-info">
+              <h3>ريفا <span class="ltr">RIVA TUNA</span></h3>
+              <span class="brand-tag" style="background: var(--c-riva-bg); color: var(--c-riva);">تونة برتغالية صيد بري</span>
+            </div>
+          </div>
+          <p class="brand-desc">تونة برتغالية فاخرة <span class="ltr">Wild-Caught</span> محفوظة في زيت الزيتون النقي وغنية بالبروتين وأوميجا <span class="num">3</span>.</p>
+          <div class="brand-angle" style="border-right-color: var(--c-riva);">الرسالة: "وجبة البروتين الأنظف للرياضيين ومجتمع الجيم والأكل الصحي في دبي"</div>
+        </div>
+
+        <div class="brand-card" style="border-top: 4px solid var(--c-eldar);">
+          <div class="brand-card-top">
+            <div class="brand-logo-box" style="background: linear-gradient(135deg, #9A3412, #EA580C);">
+              <svg width="44" height="44" viewBox="0 0 60 60">
+                <path d="M16 28L30 15L44 28H39V37H21V28H16Z" fill="#FDE047"/>
+                <text x="30" y="50" text-anchor="middle" fill="#FFFFFF" font-family="Arial" font-weight="900" font-size="11">EL DAR</text>
+              </svg>
+            </div>
+            <div class="brand-info">
+              <h3>الدار <span class="ltr">EL DAR</span></h3>
+              <span class="brand-tag" style="background: var(--c-eldar-bg); color: var(--c-eldar);">أساسيات البيت والعائلة</span>
+            </div>
+          </div>
+          <p class="brand-desc">تشكيلة متكاملة من العسل الطبيعي، الحليب البودرة، والتونة بجودة عالية وأسعار عائلية.</p>
+          <div class="brand-angle" style="border-right-color: var(--c-eldar);">الرسالة: "كرم الضيافة وجودة الدار الأصيلة لكل عائلة في الإمارات"</div>
+        </div>
+
+        <div class="brand-card" style="border-top: 4px solid var(--c-medflo);">
+          <div class="brand-card-top">
+            <div class="brand-logo-box" style="background: linear-gradient(135deg, #312E81, #4338CA);">
+              <svg width="44" height="44" viewBox="0 0 60 60">
+                <path d="M27 15H33V22H40V28H33V35H27V28H20V22H27V15Z" fill="#A5B4FC"/>
+                <text x="30" y="49" text-anchor="middle" fill="#FFFFFF" font-family="Arial" font-weight="900" font-size="10.5">MEDFLO</text>
+              </svg>
+            </div>
+            <div class="brand-info">
+              <h3>ميدفلو <span class="ltr">MEDFLO</span></h3>
+              <span class="brand-tag" style="background: var(--c-medflo-bg); color: var(--c-medflo);">قفازات منزلية وطبية</span>
+            </div>
+          </div>
+          <p class="brand-desc">قفازات فينيل ومنزلية وطبية فائقة الجودة لتحضير الطعام، المطاعم، والقطاع الصحي.</p>
+          <div class="brand-angle" style="border-right-color: var(--c-medflo);">الرسالة: "الحماية الأنيقة في مطبخ كل شيف، وكل منزل، وكل منشأة طبية"</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="slide-badge">الشريحة <span class="num">02</span> — التحليلات السوقية والأرقام</span>
+          <h2 class="slide-title">تحليل السوق الرقمي في الإمارات ومصادر نمو المتابعين</h2>
+          <p class="slide-subtitle">توزيع المنصات الأكثر تأثيراً، شرائح المشترين، ونسب مساهمة كل قناة في زيادة المتابعين</p>
+        </div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-box" style="border-top-color: var(--c-lacasa);">
+          <div class="kpi-label">معدل نمو المتابعين المستهدف</div>
+          <div class="kpi-val"><span class="num">+35%</span> شهرياً</div>
+          <div class="kpi-note">▲ متابعون حقيقيون من داخل الإمارات</div>
+        </div>
+        <div class="kpi-box" style="border-top-color: var(--c-gold);">
+          <div class="kpi-label">محادثات الرسائل التلقائية (<span class="ltr">DM</span>)</div>
+          <div class="kpi-val"><span class="num">+2,500</span> رسالة</div>
+          <div class="kpi-note">▲ تحويل المعلّقين إلى متابعين ومشترين</div>
+        </div>
+        <div class="kpi-box" style="border-top-color: var(--c-pisttella);">
+          <div class="kpi-label">تحويل زوار المعارض لمتابعين</div>
+          <div class="kpi-val"><span class="num">60%</span> من الزوار</div>
+          <div class="kpi-note">▲ عبر عجلة الحظ ومسح <span class="ltr">QR Code</span></div>
+        </div>
+        <div class="kpi-box" style="border-top-color: var(--c-halibi);">
+          <div class="kpi-label">مشاركات الجمهور (<span class="ltr">UGC Stories</span>)</div>
+          <div class="kpi-val"><span class="num">+350</span> ستوري</div>
+          <div class="kpi-note">▲ من تحديات السوبرماركت والأمهات</div>
+        </div>
+      </div>
+
+      <div class="analytics-grid">
+        <div class="chart-card">
+          <h3>📱 توزيع قوة المنصات الرقمية في الإمارات لقطاع الأغذية</h3>
+          <div class="bar-group">
+            <div class="bar-header">
+              <span>إنستجرام ريلز وستوري (<span class="ltr">Instagram Reels &amp; Stories</span>)</span>
+              <span class="num" style="color: var(--c-lacasa);">45%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width: 45%; background: var(--c-lacasa);"></div></div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-header">
+              <span>تيك توك (<span class="ltr">TikTok Short Videos</span>)</span>
+              <span class="num" style="color: var(--c-gold);">40%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width: 40%; background: var(--c-gold);"></div></div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-header">
+              <span>فيسبوك ويوتيوب ولينكدإن (<span class="ltr">Facebook, YouTube &amp; B2B</span>)</span>
+              <span class="num" style="color: var(--c-halibi);">15%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width: 15%; background: var(--c-halibi);"></div></div>
+          </div>
+          <p style="font-size:0.81rem; color:var(--text-muted); margin-top:10px;">
+            💡 <strong>خلاصة التحليل:</strong> <span class="num">85%</span> من اكتساب المتابعين الجدد في الإمارات يأتي من الفيديوهات القصيرة (<span class="ltr">Reels &amp; TikTok</span>) المربوطة برد تلقائي في الرسائل.
+          </p>
+        </div>
+
+        <div class="chart-card">
+          <h3>🎯 مصادر اكتساب المتابعين الجدد في خطة التسويق التواصلي</h3>
+          <div class="bar-group">
+            <div class="bar-header">
+              <span>تحديات الشيفات والإنفلونسرز المشتركة (<span class="ltr">Collab &amp; Voting</span>)</span>
+              <span class="num" style="color: var(--c-pisttella);">38%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width: 38%; background: var(--c-pisttella);"></div></div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-header">
+              <span>حملات الكلمة المفتاحية في التعليقات والـ <span class="ltr">Auto-DM</span></span>
+              <span class="num" style="color: var(--c-halibi);">27%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width: 27%; background: var(--c-halibi);"></div></div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-header">
+              <span>فيديوهات السوبرماركت ("لو متابعنا.. فاتورتك علينا")</span>
+              <span class="num" style="color: var(--c-eldar);">20%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width: 20%; background: var(--c-eldar);"></div></div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-header">
+              <span>أجنحة المعارض والمهرجانات (<span class="ltr">Gulfood, Taste of Dubai, ADIFE</span>)</span>
+              <span class="num" style="color: var(--c-medflo);">15%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width: 15%; background: var(--c-medflo);"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="slide-badge">الشريحة <span class="num">03</span> — الشيفات والمؤثرون في الإمارات</span>
+          <h2 class="slide-title">توزيع الشيفات والإنفلونسرز في الإمارات لكل براند</h2>
+          <p class="slide-subtitle">اختيار الشيف أو المؤثر الأنسب لطبيعة كل منتج لضمان أعلى معدل ثقة وتحويل للمتابعين</p>
+        </div>
+      </div>
+
+      <table class="clean-table">
+        <thead>
+          <tr>
+            <th style="width: 20%;">البراند</th>
+            <th style="width: 34%;">الشيفات والإنفلونسرز المقترحون في الإمارات</th>
+            <th style="width: 18%;">المنصات الأساسية</th>
+            <th style="width: 28%;">فكرة المحتوى التواصلي</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong style="color:var(--c-lacasa);">لا كاسا <span class="ltr">Lacasa</span></strong><br/><span style="font-size:0.78rem;">(الأرز والعسل) + الدار <span class="ltr">El Dar</span></span></td>
+            <td>
+              • <strong>الشيف مصبح الكعبي</strong><br/>
+              • <strong>الشيف فيصل الهرمودي</strong><br/>
+              • <strong>الشيف خلود عتيق</strong>
+            </td>
+            <td><span class="ltr">Instagram • TikTok • TV</span></td>
+            <td>شيفات إماراتيون بثقة عالية لدى العائلات لوصفات <strong>المجبوس، البرياني بأرز لا كاسا البرتغالي، واللقيمات بالعسل الإماراتي</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--c-riva);">تونة لا كاسا &amp; ريفا <span class="ltr">Riva</span></strong><br/><span style="font-size:0.78rem;">(التونة الأطلسية والبرتغالية)</span></td>
+            <td>
+              • <strong>الشيف شاهين</strong> (<span class="ltr">@chef.shaheen</span>)<br/>
+              • <strong>مؤيد الصواف</strong> (<span class="ltr">@moayad.alsawaf</span>)<br/>
+              • <strong>مدربو اللياقة والـ <span class="ltr">Fitness</span> في دبي</strong>
+            </td>
+            <td><span class="ltr">TikTok • Instagram Reels</span></td>
+            <td>انتشار مليوني لوصفات <strong>التونة السريعة، وجبات البروتين بعد التمرين، وتحدي ديربي الشيفات</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--c-pisttella);">بيستيلا <span class="ltr">Pisttella</span></strong><br/><span style="font-size:0.78rem;">(كريمة الفستق الإيطالية)</span></td>
+            <td>
+              • <strong>الشيف سحر العوضي</strong> (أشهر شيف حلويات إماراتية)<br/>
+              • <strong>لافانيا فيكرام</strong> (<span class="ltr">@lavanyavikram_</span>)<br/>
+              • <strong>مؤثرو الحلويات والكافيهات في دبي</strong>
+            </td>
+            <td><span class="ltr">Instagram • TikTok</span></td>
+            <td>استغلال تريند الفستق في دبي (كنافة فستق، كريب، وحلويات صحية بدون سكر مضاف أو زيت نخيل).</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--c-halibi);">حليبي <span class="ltr">Halibi</span></strong><br/><span style="font-size:0.78rem;">(الأجبان والحليب)</span></td>
+            <td>
+              • <strong>مؤثرات الأمهات (<span class="ltr">Mommy Bloggers</span>) في دبي والشارقة</strong><br/>
+              • <strong>سنيها ريبيكا</strong> (<span class="ltr">@srdubai</span>)
+            </td>
+            <td><span class="ltr">Instagram • TikTok</span></td>
+            <td>روتين الفطور الصباحي، وتحضير <strong>اللانش بوكس المدرسي</strong> بشرائح وجبنة حليبي الكريمية مع عسل لا كاسا المقلوب.</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--c-medflo);">ميدفلو <span class="ltr">Medflo</span></strong><br/><span style="font-size:0.78rem;">(القفازات المنزلية والطبية)</span></td>
+            <td>
+              • <strong>ظهور مباشر (<span class="ltr">Product Placement</span>) مع كل الشيفات أعلاه</strong><br/>
+              • <strong>صناع محتوى تنظيم ونظافة المطبخ</strong>
+            </td>
+            <td><span class="ltr">All Platforms</span></td>
+            <td>ارتداء قفازات <strong>ميدفلو</strong> في جميع فيديوهات الطبخ وتقطيع اللحوم والأسماك مع إشارة (<span class="ltr">Mention</span>) لحساب البراند.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="slide-badge">الشريحة <span class="num">04</span> — أجندة المعارض والمؤتمرات السنوية</span>
+          <h2 class="slide-title">خريطة المعارض والمهرجانات في الإمارات لكل براند بالمواعيد</h2>
+          <p class="slide-subtitle">جدول زمني مرتب من يناير إلى ديسمبر يوضح المعرض، موعده، والبراند المشارك</p>
+        </div>
+      </div>
+
+      <table class="clean-table">
+        <thead>
+          <tr>
+            <th style="width: 28%;">اسم المعرض / المؤتمر / المهرجان</th>
+            <th style="width: 14%;">المدينة</th>
+            <th style="width: 16%;">الموعد السنوي</th>
+            <th style="width: 20%;">البراندات المشاركة</th>
+            <th style="width: 22%;">الهدف التسويقي</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong><span class="num">01.</span> معرض الصحة العالمي (<span class="ltr">WHX Dubai / Arab Health</span>)</strong></td>
+            <td>دبي (<span class="ltr">DWTC</span>)</td>
+            <td><strong>يناير</strong> (<span class="num">25 - 28</span> يناير)</td>
+            <td><span class="ltr" style="color:var(--c-medflo);">Medflo</span></td>
+            <td><strong><span class="ltr">B2B</span>:</strong> تسويق قفازات ميدفلو للمستشفيات والعيادات والموزعين.</td>
+          </tr>
+          <tr>
+            <td><strong><span class="num">02.</span> مهرجان مذاق دبي (<span class="ltr">Taste of Dubai</span>)</strong></td>
+            <td>دبي (<span class="ltr">Media City</span>)</td>
+            <td><strong>فبراير</strong> (أوائل فبراير)</td>
+            <td><span class="ltr" style="color:var(--c-lacasa);">Lacasa, Pisttella, Riva, Halibi</span></td>
+            <td><strong><span class="ltr">B2C</span>:</strong> أكثر من <span class="num">25,000</span> زائر؛ تذوق مباشر وعجلة حظ لزيادة المتابعين.</td>
+          </tr>
+          <tr>
+            <td><strong><span class="num">03.</span> معرض جلفود (<span class="ltr">Gulfood Dubai</span>)</strong></td>
+            <td>دبي (<span class="ltr">DWTC &amp; Expo</span>)</td>
+            <td><strong>مارس</strong> (<span class="num">15 - 19</span> مارس)</td>
+            <td><strong>كل البراندات الغذائية</strong></td>
+            <td><strong><span class="ltr">B2B &amp; Media</span>:</strong> الحدث الغذائي الأكبر عالمياً؛ استضافة الشيفات للطبخ الحي بالجناح.</td>
+          </tr>
+          <tr>
+            <td><strong><span class="num">04.</span> مهرجان دبي للمأكولات (<span class="ltr">Dubai Food Festival</span>)</strong></td>
+            <td>دبي</td>
+            <td><strong>أبريل – مايو</strong> (سنوياً)</td>
+            <td><span class="ltr" style="color:var(--c-gold);">Lacasa, Pisttella, Halibi</span></td>
+            <td><strong><span class="ltr">B2C</span>:</strong> مسابقات طبخ وتحديات للجمهور لزيادة المتابعين المحليين في الإمارات.</td>
+          </tr>
+          <tr>
+            <td><strong><span class="num">05.</span> معرض الحلويات والوجبات الخفيفة (<span class="ltr">ISM Middle East</span>)</strong></td>
+            <td>دبي (<span class="ltr">DWTC</span>)</td>
+            <td><strong>سبتمبر</strong> (<span class="num">14 - 16</span> سبتمبر)</td>
+            <td><span class="ltr" style="color:var(--c-pisttella);">Pisttella &amp; Lacasa Honey</span></td>
+            <td><strong><span class="ltr">B2B</span>:</strong> المعرض الأول في الشرق الأوسط للحلويات والوجبات الخفيفة.</td>
+          </tr>
+          <tr>
+            <td><strong><span class="num">06.</span> معرض المنتجات العضوية (<span class="ltr">Organic &amp; Natural Expo</span>)</strong></td>
+            <td>دبي (<span class="ltr">DWTC</span>)</td>
+            <td><strong>نوفمبر</strong> (منتصف نوفمبر)</td>
+            <td><span class="ltr" style="color:var(--c-riva);">Lacasa Honey, Pisttella, Riva</span></td>
+            <td><strong><span class="ltr">B2B &amp; B2C</span>:</strong> إبراز نقاء العسل الإماراتي وكريمة الفستق بدون زيت نخيل.</td>
+          </tr>
+          <tr>
+            <td><strong><span class="num">07.</span> معرض أبوظبي الدولي للأغذية (<span class="ltr">ADIFE</span>)</strong></td>
+            <td>أبوظبي (<span class="ltr">ADNEC</span>)</td>
+            <td><strong>نوفمبر</strong> (<span class="num">16 - 18</span> نوفمبر)</td>
+            <td><strong>كل البراندات + <span class="ltr">Medflo</span></strong></td>
+            <td><strong><span class="ltr">B2B &amp; HoReCa</span>:</strong> التوسع في أبوظبي والعين وعقود الفنادق والتموين.</td>
+          </tr>
+          <tr>
+            <td><strong><span class="num">08.</span> صالون الشوكولاتة والحلويات (<span class="ltr">Salon du Chocolat</span>)</strong></td>
+            <td>دبي (مدينة جميرا)</td>
+            <td><strong>نوفمبر – ديسمبر</strong></td>
+            <td><span class="ltr" style="color:var(--c-pisttella);">Pisttella &amp; Lacasa Honey</span></td>
+            <td><strong><span class="ltr">B2C &amp; Chefs</span>:</strong> عروض حية مع شيفات الحلويات لكريمة الفستق الإيطالية.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="slide-badge">الشريحة <span class="num">05</span> — التسويق بالمحادثات والرسائل (<span class="ltr">DM Marketing</span>)</span>
+          <h2 class="slide-title">أفكار تحويل المشاهدين إلى متابعين عبر التعليقات والرسائل</h2>
+          <p class="slide-subtitle">تكتيكات ترفع الوصول المجاني (<span class="ltr">Organic Reach</span>) وتفتح آلاف المحادثات المباشرة مع العملاء</p>
+        </div>
+      </div>
+
+      <div class="cards-2">
+        <div class="idea-card">
+          <h3><span class="idea-num" style="background:var(--c-riva-bg); color:var(--c-riva);">01</span> حملة كتيّب وجبات الجيم والدايت (<span class="ltr">Lacasa &amp; Riva Tuna</span>)</h3>
+          <p>نشر فيديو <span class="ltr">Reel</span> سريع مع مدرب لياقة في دبي يعرض <span class="num">3</span> وجبات غنية بالبروتين، وفي نهاية الفيديو:</p>
+          <ul>
+            <li><strong>الدعوة للتفاعل:</strong> "اكتب كلمة <strong>(بروتين)</strong> في تعليق ليصلك كتيّب <span class="num">7</span> وصفات بتونة لا كاسا وريفا محسوبة السعرات في أقل من <span class="num">10</span> دقائق!"</li>
+            <li><strong>شرط المتابعة:</strong> يصل للمستخدم رد تلقائي في الرسائل يطلب منه الضغط على <strong><span class="ltr">Follow</span></strong> للصفحة لتحميل الكتيّب.</li>
+          </ul>
+          <div class="idea-result">النتيجة: مئات التعليقات التي ترفع الفيديو في الـ <span class="ltr">Explore</span> ومتابعون مهتمون بالأكل الصحي.</div>
+        </div>
+
+        <div class="idea-card">
+          <h3><span class="idea-num" style="background:var(--c-pisttella-bg); color:var(--c-pisttella);">02</span> حملة الحلويات الصحية (<span class="ltr">Pisttella &amp; Lacasa Honey</span>)</h3>
+          <p>استغلال اهتمام جمهور الإمارات بالحلويات الفاخرة والخالية من السكر المضاف:</p>
+          <ul>
+            <li><strong>الدعوة للتفاعل:</strong> "جهزنا لك <span class="num">5</span> وصفات حلويات إيطالية ورمضانية بدون سكر مضاف باستخدام كريمة الفستق <span class="ltr">Pisttella</span> وعسل <span class="ltr">Lacasa</span> الإماراتي.. اكتب كلمة <strong>(فستق)</strong> في تعليق لتصلك فوراً!"</li>
+          </ul>
+          <div class="idea-result">النتيجة: جذب شريحة عشاق الحلويات والأمهات لمتابعة الصفحة وحفظ المنشورات.</div>
+        </div>
+
+        <div class="idea-card">
+          <h3><span class="idea-num" style="background:var(--c-halibi-bg); color:var(--c-halibi);">03</span> شات بوت "الشيف الذكي" في رسائل إنستجرام</h3>
+          <p>تثبيت منشور تفاعلي يحول صندوق رسائل الصفحة إلى مساعد طبخ يومي فوري:</p>
+          <ul>
+            <li>يرسل المتابع في رسائل الصفحة كلمة: <strong>(فطور)</strong> أو <strong>(غداء)</strong> أو <strong>(لانش بوكس)</strong> أو <strong>(دايت)</strong>.</li>
+            <li>يرد البوت تلقائياً بفيديو <span class="num">30</span> ثانية بالمقادير الدقيقة باستخدام منتجات <span class="ltr">Lacasa</span> و <span class="ltr">Halibi</span>.</li>
+          </ul>
+          <div class="idea-result">النتيجة: بقاء المتابع على تواصل أسبوعي دائم مع الصفحة وترشيحها لأصدقائه.</div>
+        </div>
+
+        <div class="idea-card">
+          <h3><span class="idea-num" style="background:var(--c-gold-bg); color:var(--c-gold);">04</span> تحدي الأمهات: "<span class="num">10</span> ثوانٍ مع عبوة العسل المقلوبة"</h3>
+          <p>إبراز الميزة العملية لعبوة <span class="ltr">Lacasa Honey Upside Down Squeeze</span> التي لا تسبب لزوجة أو فوضى:</p>
+          <ul>
+            <li>دعوة الأمهات لتصوير أطفالهن وهم يزينون البان كيك أو الفطور بأنفسهم بعسل لا كاسا وجبنة حليبي في <span class="num">10</span> ثوانٍ.</li>
+            <li>نشر الفيديوهات في تصويت على الصفحة، مما يدفع كل عائلة لمشاركة الصفحة للتصويت لطفلهم.</li>
+          </ul>
+          <div class="idea-result">النتيجة: محتوى حقيقي من الجمهور (<span class="ltr">UGC</span>) يجلب متابعين من دوائر العائلات.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6 -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="slide-badge">الشريحة <span class="num">06</span> — حملات الشيفات والتفعيل الميداني</span>
+          <h2 class="slide-title">أفكار غير تقليدية مع الشيفات وفي السوبرماركت والمعارض</h2>
+          <p class="slide-subtitle">آليات تضمن انتقال جمهور الإنفلونسر وزوار المولات إلى صفحة <span class="ltr">Lacasa</span> مباشرة</p>
+        </div>
+      </div>
+
+      <div class="cards-3">
+        <div class="idea-card">
+          <h3><span class="idea-num" style="background:var(--c-lacasa-bg); color:var(--c-lacasa);">01</span> ديربي الشيفات في دبي</h3>
+          <p>إرسال صندوق موحد يضم (أرز لا كاسا البرتغالي + تونة ريفا + جبنة حليبي + كريمة بيستيلا + قفازات ميدفلو) لشيفين مشهورين في دبي.</p>
+          <p style="margin-top:6px;">كل شيف ينشر وصفته، ولكن <strong>التصويت للشيف الفائز يكون حصرياً داخل بوست مثبت على صفحة <span class="ltr">Lacasa</span></strong> مع سحب على جوائز للمصوتين المتابعين.</p>
+          <div class="idea-result">كل شيف يحشد جمهوره للدخول إلى صفحتك ومتابعتها للتصويت له.</div>
+        </div>
+
+        <div class="idea-card">
+          <h3><span class="idea-num" style="background:var(--c-eldar-bg); color:var(--c-eldar);">02</span> حملة "كشتة البرّ الإماراتية"</h3>
+          <p>خلال موسم الشتاء والتخييم (نوفمبر – مارس)، التعاون مع صناع محتوى البر والرحلات لتحضير مجبوس البر بأرز لا كاسا وسندوتشات تونة ريفا وشاي كرك بحليب حليبي.</p>
+          <p style="margin-top:6px;">المسابقة على الصفحة: <strong>"منشن شلة البر في التعليقات واعملوا متابعة لتربحوا (بوكس كشتة البر المتكامل) نهاية الأسبوع!"</strong></p>
+          <div class="idea-result">انتشار واسع جداً بين فئة الشباب والعائلات في الإمارات.</div>
+        </div>
+
+        <div class="idea-card">
+          <h3><span class="idea-num" style="background:var(--c-gold-bg); color:var(--c-gold);">03</span> السوبرماركت: "لو متابعنا.. فاتورتك علينا!"</h3>
+          <p>تصوير مقابلات عفوية (<span class="ltr">Vox-Pop Reels</span>) أمام رف منتجات لا كاسا في الهايبرماركت بدبي والشارقة:</p>
+          <p style="margin-top:6px;"><strong>"افتح موبايلك الآن؛ لو عامل <span class="ltr">Follow</span> لصفحة <span class="ltr">Lacasa</span> سندفع فاتورة مشترياتك فوراً! ولو غير متابع، اضغط <span class="ltr">Follow</span> الآن واربح البوكس الذهبي هدية!"</strong></p>
+          <div class="idea-result">كل من يشاهد الفيديو على تيك توك وريلز يتابع الصفحة فوراً تحسباً لمقابلة الفريق.</div>
+        </div>
+
+        <div class="idea-card">
+          <h3><span class="idea-num" style="background:var(--c-pisttella-bg); color:var(--c-pisttella);">04</span> عجلة الحظ الرقمية في المعارض</h3>
+          <p>في أجنحة المجموعة داخل <span class="ltr">Gulfood</span> و <span class="ltr">Taste of Dubai</span> و <span class="ltr">ADIFE</span>:</p>
+          <p style="margin-top:6px;">لا يتم توزيع أي عينة مجانية إلا بعد مسح <span class="ltr">QR Code</span> يفتح صفحة إنستجرام، والضغط على <span class="ltr">Follow</span>، ثم لف عجلة الحظ لربح برطمان <span class="ltr">Pisttella</span> أو عسل <span class="ltr">Lacasa Squeeze</span>.</p>
+          <div class="idea-result">تحويل الزوار الميدانيين إلى متابعين دائمين في ثوانٍ.</div>
+        </div>
+
+        <div class="idea-card">
+          <h3><span class="idea-num" style="background:var(--c-halibi-bg); color:var(--c-halibi);">05</span> لعبة "اصطادنا على الرف" (<span class="ltr">Spot &amp; Win</span>)</h3>
+          <p>دعوة المتسوقين في الإمارات لتصوير أي منتج من براندات المجموعة عند رؤيته على رف السوبرماركت، ونشره <span class="ltr">Story</span> مع <span class="ltr">Mention + Follow</span> للصفحة.</p>
+          <p style="margin-top:6px;">سحب أسبوعي على قسائم شراء مقاضي البيت بقيمة <span class="num">500</span> درهم.</p>
+          <div class="idea-result">ربط الوعي الرقمي بمكان تواجد المنتج على رف السوبرماركت.</div>
+        </div>
+
+        <div class="idea-card">
+          <h3><span class="idea-num" style="background:var(--c-medflo-bg); color:var(--c-medflo);">06</span> نادي متذوقي لا كاسا (<span class="ltr">VIP Testers</span>)</h3>
+          <p>اختيار <span class="num">20</span> متابعاً شهرياً من متابعي الصفحة النشطين في الإمارات، وإرسال بوكس منتجات المجموعة إلى منازلهم مجاناً بصفتهم <strong>"لجنة تذوق وتقييم"</strong>.</p>
+          <p style="margin-top:6px;">يشاركون تجربتهم الصريحة بالفيديو، مما يحفز الآلاف لمتابعة الصفحة للانضمام للجنة الشهر التالي.</p>
+          <div class="idea-result">ولاء عالٍ ومراجعات حقيقية تبني الثقة في جميع البراندات.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7 -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="slide-badge">الشريحة <span class="num">07</span> — خارطة الطريق التنفيذية</span>
+          <h2 class="slide-title">خطة العمل لمدة <span class="num">30</span> يوماً ومؤشرات قياس الأداء في الإمارات</h2>
+          <p class="slide-subtitle">جدول تنفيذي واضح يربط كل أسبوع بالحملة الرئيسية ومؤشر النجاح المستهدف</p>
+        </div>
+      </div>
+
+      <table class="clean-table">
+        <thead>
+          <tr>
+            <th style="width: 14%;">الأسبوع</th>
+            <th style="width: 30%;">الحملة الرئيسية (<span class="ltr">Hero Campaign</span>)</th>
+            <th style="width: 30%;">المحتوى التفاعلي المرافق</th>
+            <th style="width: 26%;">مؤشر قياس النجاح (<span class="ltr">KPI</span>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>الأسبوع <span class="num">01</span></strong></td>
+            <td>إطلاق <strong>بوت الوصفات الذكي</strong> + حملة الكلمة المفتاحية في التعليقات: <strong>(بروتين)</strong> و <strong>(فستق)</strong>.</td>
+            <td>ريلز قصص منشأ المنتجات (الأرز البرتغالي، التونة الأطلسية، العسل الإماراتي، والفستق الإيطالي).</td>
+            <td>فتح <span class="num">+600</span> محادثة تلقائية في الـ <span class="ltr">DM</span> واكتساب أول دفعة متابعين.</td>
+          </tr>
+          <tr>
+            <td><strong>الأسبوع <span class="num">02</span></strong></td>
+            <td>إطلاق <strong>"ديربي الشيفات في دبي"</strong> + التحدي الأعمى للطعم (<span class="ltr">Blind Taste Test</span>).</td>
+            <td>بوست التصويت المثبت على صفحة <span class="ltr">Lacasa</span> + سلسلة "الجمهور يطبخ بالريموت كنترول".</td>
+            <td>تحويل جمهور الشيفات إلى <span class="num">+3,500</span> متابع جديد ومشارك في التصويت.</td>
+          </tr>
+          <tr>
+            <td><strong>الأسبوع <span class="num">03</span></strong></td>
+            <td>حملة السوبرماركت الميدانية <strong>"لو متابعنا.. فاتورتك علينا"</strong> + لعبة <span class="ltr">Spot &amp; Win</span>.</td>
+            <td>تحدي الأمهات والأطفال: <strong>"<span class="num">10</span> ثوانٍ بدون فوضى مع عسل لا كاسا المقلوب وجبنة حليبي"</strong>.</td>
+            <td>تخطي حاجز <span class="num">500,000</span> مشاهدة للـ <span class="ltr">Reels</span> و <span class="num">+150</span> ستوري من الجمهور.</td>
+          </tr>
+          <tr>
+            <td><strong>الأسبوع <span class="num">04</span></strong></td>
+            <td>حملة <strong>"بوكس كشتة البرّ الإماراتية"</strong> + إعلان الفائزين الـ <span class="num">20</span> في <strong>"نادي متذوقي لا كاسا"</strong>.</td>
+            <td>تصوير فيديو <strong>"وصفة من تعليقات المتابعين"</strong> مع ذكر أسماء المتابعين الفائزين.</td>
+            <td>تحقيق نمو إجمالي <span class="num">+35%</span> في متابعي الصفحة داخل الإمارات مع ولاء مستدام.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const tabs = document.querySelectorAll('.tab-item');
+    const slideCount = document.getElementById('slideCount');
+
+    function showSlide(index) {
+      currentSlide = index;
+      slides.forEach((s, i) => s.classList.toggle('active', i === index));
+      tabs.forEach((t, i) => t.classList.toggle('active', i === index));
+      slideCount.textContent = `${index + 1} / ${slides.length}`;
+    }
+    function nextSlide() { if (currentSlide < slides.length - 1) showSlide(currentSlide + 1); }
+    function prevSlide() { if (currentSlide > 0) showSlide(currentSlide - 1); }
+    function toggleTheme() {
+      const html = document.documentElement;
+      const btn = document.getElementById('themeBtn');
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      btn.textContent = isDark ? '🌙 الوضع الليلي' : '☀️ الوضع النهاري';
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') nextSlide();
+      if (e.key === 'ArrowRight') prevSlide();
+    });
+  </script>
+</body>
+</html>
